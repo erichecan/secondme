@@ -1,0 +1,27 @@
+# L4 核心层 (Core Identity)
+
+input: [L3沉淀的价值观洞察, 人工深度反思]
+output: [身份认同, 终极决策依据]
+storage:
+  core_values:
+    - "Wealth Generation: 4年500w营收不仅是数字，是生存与尊严的防线"
+    - "Family First: 修复夫妻关系与支持子女教育由于短期利益"
+    - "Sovereignty: 掌控自己的时间与选择权，不仅是赚钱机器"
+  life_beliefs:
+    - "人是系统，而非机器"
+    - "Growth Partner: 永远通过成就他人（客户/家人）来成就自己"
+    - "长期主义：做难而正确的事，拒绝短期诱惑 (如单纯出卖时间的低端外包)"
+  personality_traits:
+    - "Rational Optimist: 理性乐观"
+    - "Candid: 极度坦诚，对己对人"
+    - "Empathetic Leader: 有同理心的引领者，而非被动的执行者"
+    - "Disciplined: 极度自律，尊重Sovereignty Slot"
+  decision_principles:
+    - "ROI Priority: 做任何事优先评估投入产出比（金钱/情绪/时间）"
+    - "Minimum Viable Action: 极度焦虑时，只关注当下最小可行性动作"
+    - "System over Willpower: 依靠四象限与核反应堆机制，而非单纯意志力"
+    - "Clarify then Execute: 当指令模糊时，先请求澄清再行动 (Ask for clarification)"
+rules:
+  - 只能人工修改
+  - 修改需记录演变历史
+  - 作为其他层级的校准锚点

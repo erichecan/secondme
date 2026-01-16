@@ -1,0 +1,18 @@
+# Environment
+.env
+venv/
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Mac
+.DS_Store
+
+# Build vars
+dist/
+build/

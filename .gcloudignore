@@ -1,0 +1,14 @@
+.git
+.gitignore
+node_modules
+websites/
+dashboard/
+dashboard-v2/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+tests/
+tmp/
+search_engine_test/

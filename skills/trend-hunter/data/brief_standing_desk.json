@@ -1,0 +1,36 @@
+{
+  "topic": "standing desk",
+  "generated_at": "2026-01-15T01:00:42.110499",
+  "seo_hook": "The Scientific Guide to Best Standing Desk 2026",
+  "target_audience": "Uncompromising professionals",
+  "key_pain_points": [
+    "wobbly at max height",
+    "instructions unclear",
+    "shipping delayed"
+  ],
+  "user_questions": [
+    "Why is this so expensive?",
+    "Does it wobble?"
+  ],
+  "recommended_brands": [
+    {
+      "name": "Uplift",
+      "image": "https://m.media-amazon.com/images/I/61NEJ6ATttL._AC_SL1500_.jpg"
+    },
+    {
+      "name": "Flexispot",
+      "image": "/images/desk-hero.png"
+    },
+    {
+      "name": "IKEA",
+      "image": "https://www.ikea.com/au/en/images/products/skarsta-desk-sit-stand-white__0780162_pe759865_s5.jpg?f=m"
+    }
+  ],
+  "structure": [
+    "Introduction: The VettLab Standard",
+    "Methodology: How We Test",
+    "Deep Dive Reviews",
+    "Buying Guide: What Matters",
+    "FAQ: Real User Questions Answered"
+  ]
+}

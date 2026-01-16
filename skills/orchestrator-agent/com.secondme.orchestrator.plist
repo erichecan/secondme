@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.secondme.orchestrator</string>
+    
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>/Users/eric/Desktop/secondme/skills/orchestrator-agent/scripts/orchestrator.py</string>
+        <string>--force-briefing</string>
+    </array>
+    
+    <!-- Run every day at 7:00 AM -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>7</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+    
+    <!-- Log output -->
+    <key>StandardOutPath</key>
+    <string>/Users/eric/Desktop/secondme/logs/orchestrator_stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/eric/Desktop/secondme/logs/orchestrator_stderr.log</string>
+    
+    <!-- Keep alive settings -->
+    <key>KeepAlive</key>
+    <false/>
+    
+    <!-- Run at load (for testing) -->
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>

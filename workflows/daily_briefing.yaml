@@ -1,0 +1,10 @@
+name: daily_briefing
+description: "Generates daily briefing"
+steps:
+  - skill: orchestrator_skills.morning_briefing
+    args:
+      user_name: "Eric"
+  - skill: memo_skills.save_to_inbox
+    args:
+      content: "Daily Briefing Generated"
+      type: "log"

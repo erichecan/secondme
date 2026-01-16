@@ -1,0 +1,302 @@
+last_updated: '2026-01-12'
+next_review: 2026-01-13
+
+# ═══════════════════════════════════════════════════════════════
+# 核心目标 (Core Goals) - 一切行动的北极星
+# ═══════════════════════════════════════════════════════════════
+core_goals:
+  wealth:
+    target: "1000w/4年"
+    current_phase: "Phase 1: 产品+技术合伙人"
+    immediate_focus: "90天循环: 获取第一个付费诊断客户"
+  family:
+    target: "修复夫妻关系，建立健康家庭氛围"
+    immediate_focus: "提供情绪价值，高质量陪伴"
+  education:
+    target: "大女儿通过高尔夫进入常青藤"
+    immediate_focus: "支持训练，关注升学规划"
+
+# ═══════════════════════════════════════════════════════════════
+# 想法池 (Idea Pool) - 未处理的灵感与想法
+# ═══════════════════════════════════════════════════════════════
+idea_pool:
+  - id: idea_001
+    content: "AI 预约 SaaS for 美容/美甲/按摩行业"
+    created: "2026-01-12"
+    related_goal: "wealth"
+    status: "待探索"
+  - id: idea_002
+    content: "无脸 YouTube 频道 (Fireship 风格)"
+    created: "2026-01-12"
+    related_goal: "wealth"
+    status: "待探索"
+  - id: idea_003
+    content: "为多伦多华人小企业提供数字化诊断服务"
+    created: "2026-01-12"
+    related_goal: "wealth"
+    status: "执行中"
+  - id: idea_004
+    content: "UGC变现 - 与客户合作变成内容"
+    created: "2026-01-12"
+    related_goal: "wealth"
+    status: "待探索"
+  - id: idea_005
+    content: "个人品牌的锁定策略"
+    created: "2026-01-12"
+    related_goal: "wealth"
+    status: "待探索"
+  - id: idea_006
+    content: "rlhf自动化工具教程 - AI帮你下次给企业赋能，写个日历、创服务"
+    created: "2026-01-12"
+    related_goal: "wealth"
+    status: "待探索"
+  - id: idea_007
+    content: "ComfyUI学习"
+    created: "2026-01-12"
+    related_goal: "wealth"
+    status: "待探索"
+
+# ═══════════════════════════════════════════════════════════════
+# 1年事情 (Year-Level Goals from Notion)
+# ═══════════════════════════════════════════════════════════════
+yearly_goals:
+  - "CRA公司问题处理"
+  - "税款足额补缴清楚，简易办理看一下均摊"
+  - "1月3日打电话给cra，简易办理确认一下内容"
+  - "如果还不行，需要考入与信息委员接洽"
+  - "visa续签问题"
+  - "个人财务问题"
+
+# ═══════════════════════════════════════════════════════════════
+# P0 - 最高优先级 (今天必须完成)
+# ═══════════════════════════════════════════════════════════════
+p0_tasks:
+  - id: todo_cra_001
+    title: "CRA公司问题 - 跟进处理"
+    description: "税款足额补缴，简易办理确认"
+    created: "2026-01-12"
+    quadrant: Q3
+    evaluation:
+      impact: 高
+      urgency: 极高
+      time_estimate: 2h
+      energy_type: 消耗型
+      dependencies: []
+    priority: P0
+    status: pending
+    source: "Notion"
+
+# ═══════════════════════════════════════════════════════════════
+# P1 - 高优先级 (主权时间执行)
+# ═══════════════════════════════════════════════════════════════
+p1_tasks:
+  - id: todo_001
+    title: '90天循环: 获取第一个付费诊断客户'
+    description: 在多伦多华人社区找到第一个愿意付费做'商业数字化诊断'的小企业主
+    created: '2026-01-12'
+    quadrant: Q2
+    evaluation:
+      impact: 高
+      urgency: 高
+      time_estimate: 持续性 (90天)
+      energy_type: 混合
+      dependencies:
+        - 定义诊断产品
+    priority: P1
+    status: pending
+    linked_knowledge:
+      - /Knowledge/frameworks/4-quadrant.md
+      - /对话记录/2026-01-11_Manus_Wealth_Strategy.md
+
+  - id: todo_002
+    title: 定义'商业数字化诊断'服务产品
+    description: 明确诊断报告包含什么内容、定价、交付形式
+    created: '2026-01-12'
+    quadrant: Q2
+    evaluation:
+      impact: 高
+      urgency: 中
+      time_estimate: 4h
+      energy_type: 充电型
+      dependencies: []
+    priority: P1
+    status: pending
+
+  - id: todo_smb_001
+    title: "中小企业服务 - AI脑图预约系统"
+    description: "帮个体做轻打客户抬高等级，AI辅助、预约系统、流程管理、成本管理报表"
+    created: "2026-01-12"
+    quadrant: Q2
+    evaluation:
+      impact: 高
+      urgency: 中
+      time_estimate: 持续性
+      energy_type: 充电型
+      dependencies: []
+    priority: P1
+    status: pending
+    source: "Notion"
+    notes: "电子名片/GCM、给客户密密电话或交友、采购升、风时提醒管理"
+
+  - id: todo_content_001
+    title: "UGC变现策略 - 与客户合作"
+    description: "需要先试心情和效应和博家做友，google ads、抬分后在里、每人等了，嘿发的"
+    created: "2026-01-12"
+    quadrant: Q2
+    evaluation:
+      impact: 高
+      urgency: 中
+      time_estimate: 4h
+      energy_type: 充电型
+      dependencies: []
+    priority: P1
+    status: pending
+    source: "Notion"
+
+  - id: todo_apify_001
+    title: "Apify 数据产品开发"
+    description: "数据采集和处理产品"
+    created: "2026-01-12"
+    quadrant: Q2
+    evaluation:
+      impact: 高
+      urgency: 中
+      time_estimate: 持续性
+      energy_type: 充电型
+      dependencies: []
+    priority: P1
+    status: pending
+    source: "Notion"
+
+# ═══════════════════════════════════════════════════════════════
+# P2 - 中优先级 (有空就做)
+# ═══════════════════════════════════════════════════════════════
+p2_tasks:
+  - id: todo_003
+    title: Execute first 'Sovereignty Slot' session
+    description: 执行第一个主权时间，专注于 Q2 任务
+    created: '2026-01-12'
+    quadrant: Q2
+    evaluation:
+      impact: 中
+      urgency: 中
+      time_estimate: 1h
+      energy_type: 充电型
+      dependencies: []
+    priority: P2
+    status: pending
+
+  - id: todo_visa_001
+    title: "公司 Visa 头号重要"
+    description: "Visa续签问题处理"
+    created: "2026-01-12"
+    quadrant: Q3
+    evaluation:
+      impact: 高
+      urgency: 中
+      time_estimate: 4h
+      energy_type: 消耗型
+      dependencies: []
+    priority: P2
+    status: pending
+    source: "Notion"
+
+  - id: todo_brand_001
+    title: "个人品牌锁定策略"
+    description: "每日一个领主的双关，正常每天 viva 在100，有概率100%的做自己：打通良知财务相关的信息，去总是普度还是维护起有什么不同"
+    created: "2026-01-12"
+    quadrant: Q2
+    evaluation:
+      impact: 中
+      urgency: 低
+      time_estimate: 持续性
+      energy_type: 充电型
+      dependencies: []
+    priority: P2
+    status: pending
+    source: "Notion"
+
+  - id: todo_landing_001
+    title: "个人品牌xpp开发"
+    description: "着装网、肖像画"
+    created: "2026-01-12"
+    quadrant: Q2
+    evaluation:
+      impact: 中
+      urgency: 低
+      time_estimate: 8h
+      energy_type: 充电型
+      dependencies: []
+    priority: P2
+    status: pending
+    source: "Notion"
+
+# ═══════════════════════════════════════════════════════════════
+# P3 - 低优先级 (待办池)
+# ═══════════════════════════════════════════════════════════════
+p3_tasks:
+  - id: todo_bd27e912
+    title: 买显示器
+    description: 需要研究参数，尺寸，分辨率，品牌等
+    created: '2026-01-12'
+    quadrant: Q4
+    evaluation:
+      impact: 低
+      urgency: 低
+      time_estimate: 2h (研究) + 购买
+      energy_type: 充电型
+      dependencies: []
+    priority: P3
+    status: pending
+    linked_knowledge:
+      - /Knowledge/standards/purchase-checklist.md
+    notes: "需要先想清楚: 尺寸、分辨率、预算、品牌偏好"
+
+  - id: todo_comfyui_001
+    title: "ComfyUI学习"
+    description: "AI视频制作工具学习"
+    created: "2026-01-12"
+    quadrant: Q4
+    evaluation:
+      impact: 中
+      urgency: 低
+      time_estimate: 持续性
+      energy_type: 充电型
+      dependencies: []
+    priority: P3
+    status: pending
+    source: "Notion"
+
+  - id: todo_meditation_001
+    title: "拜祥志 - 修行"
+    description: "每日修行实践"
+    created: "2026-01-12"
+    quadrant: Q4
+    evaluation:
+      impact: 中
+      urgency: 低
+      time_estimate: 30min/day
+      energy_type: 充电型
+      dependencies: []
+    priority: P3
+    status: pending
+    source: "Notion"
+
+  - id: todo_content_002
+    title: "小红书视频数据量?"
+    description: "应该把当时花关联教程，定位自己内的内容标签体系，首个搜素决赛题，推出内容，这种内联不能按零内策股"
+    created: "2026-01-12"
+    quadrant: Q4
+    evaluation:
+      impact: 中
+      urgency: 低
+      time_estimate: 探索性
+      energy_type: 充电型
+      dependencies: []
+    priority: P3
+    status: pending
+    source: "Notion"
+    notes: "影帝老不需要多办版？影帝曾八备备他光获理境，首尾需要英对达与位财处跟能和认证跟的"
+
+inbox: []
+

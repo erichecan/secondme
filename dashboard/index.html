@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecondMe Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🤖</span>
+                <span class="logo-text">SecondMe</span>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-item active" data-panel="tasks">
+                    <span class="nav-icon">📋</span>
+                    <span>任务</span>
+                </a>
+                <a href="#" class="nav-item" data-panel="ideas">
+                    <span class="nav-icon">💡</span>
+                    <span>想法池</span>
+                </a>
+                <a href="#" class="nav-item" data-panel="rules">
+                    <span class="nav-icon">⚙️</span>
+                    <span>规则</span>
+                </a>
+                <a href="#" class="nav-item" data-panel="diary">
+                    <span class="nav-icon">📔</span>
+                    <span>日记</span>
+                </a>
+                <a href="#" class="nav-item" data-panel="knowledge">
+                    <span class="nav-icon">📚</span>
+                    <span>知识库</span>
+                </a>
+                <a href="#" class="nav-item" data-panel="flow">
+                    <span class="nav-icon">🌊</span>
+                    <span>Flow</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="core-goals">
+                    <div class="goal wealth">💰 1000w/4年</div>
+                    <div class="goal family">👨‍👩‍👧 家庭修复</div>
+                    <div class="goal education">🎓 常青藤</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 class="page-title" id="pageTitle">任务管理</h1>
+                    <span class="date" id="currentDate"></span>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-primary" id="quickAddBtn">
+                        <span>+ 快速添加</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Tasks Panel -->
+            <section class="panel active" id="tasks-panel">
+                <div class="panel-header">
+                    <div class="tabs">
+                        <button class="tab active" data-priority="all">全部</button>
+                        <button class="tab" data-priority="p0">P0 🔥</button>
+                        <button class="tab" data-priority="p1">P1 ⚡</button>
+                        <button class="tab" data-priority="p2">P2</button>
+                        <button class="tab" data-priority="p3">P3</button>
+                    </div>
+                </div>
+                <div class="task-list" id="taskList">
+                    <!-- Tasks will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Ideas Panel -->
+            <section class="panel" id="ideas-panel">
+                <div class="idea-input-container">
+                    <textarea id="ideaInput" placeholder="输入你的想法... 按 Cmd+Enter 保存"></textarea>
+                    <button class="btn btn-primary" id="saveIdeaBtn">保存想法</button>
+                </div>
+                <div class="idea-list" id="ideaList">
+                    <!-- Ideas will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Rules Panel -->
+            <section class="panel" id="rules-panel">
+                <div class="rules-categories">
+                    <div class="rule-category">
+                        <h3>🎯 决策规则</h3>
+                        <div class="rule-list" id="decisionRules"></div>
+                    </div>
+                    <div class="rule-category">
+                        <h3>🔄 行为规则</h3>
+                        <div class="rule-list" id="behaviorRules"></div>
+                    </div>
+                    <div class="rule-category">
+                        <h3>⚡ 自动化规则</h3>
+                        <div class="rule-list" id="automationRules"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Diary Panel -->
+            <section class="panel" id="diary-panel">
+                <div class="diary-entries" id="diaryEntries">
+                    <!-- Diary entries will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Knowledge Panel -->
+            <section class="panel" id="knowledge-panel">
+                <div class="knowledge-actions">
+                    <button class="btn" id="captureWebBtn">🌐 采集网页内容</button>
+                    <button class="btn" id="uploadFileBtn">📁 上传文件</button>
+                </div>
+                <div class="knowledge-tree" id="knowledgeTree">
+                    <!-- Knowledge tree will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Flow Panel -->
+            <section class="panel" id="flow-panel">
+                <div class="flow-grid">
+                    <div class="flow-card energy-card">
+                        <h3>⚡ 能量状态</h3>
+                        <div class="energy-meter" id="energyMeter">
+                            <div class="energy-bar" style="width: 70%;"></div>
+                        </div>
+                        <div class="energy-label">中等精力</div>
+                    </div>
+                    <div class="flow-card hotspots-card">
+                        <h3>🔥 锅点</h3>
+                        <div class="hotspot-list" id="hotspotList"></div>
+                    </div>
+                    <div class="flow-card stream-card">
+                        <h3>💭 想法流</h3>
+                        <div class="stream-list" id="streamList"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Quick Add Modal -->
+    <div class="modal" id="quickAddModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>快速添加</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>类型</label>
+                    <select id="addType">
+                        <option value="task">📋 任务</option>
+                        <option value="idea">💡 想法</option>
+                        <option value="note">📝 笔记</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>内容</label>
+                    <textarea id="addContent" placeholder="输入内容..." rows="3"></textarea>
+                </div>
+                <div class="form-group task-options">
+                    <label>象限</label>
+                    <div class="quadrant-select">
+                        <button class="quadrant-btn" data-q="Q1">Q1 现金牛</button>
+                        <button class="quadrant-btn" data-q="Q2">Q2 核心盘</button>
+                        <button class="quadrant-btn" data-q="Q3">Q3 生存战</button>
+                        <button class="quadrant-btn" data-q="Q4">Q4 成长区</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="cancelAdd">取消</button>
+                <button class="btn btn-primary" id="confirmAdd">添加</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Web Capture Modal -->
+    <div class="modal" id="webCaptureModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🌐 采集网页内容</h2>
+                <button class="modal-close" id="closeWebCapture">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>网页 URL</label>
+                    <input type="url" id="webUrl" placeholder="https://example.com">
+                </div>
+                <div class="form-group">
+                    <label>标题</label>
+                    <input type="text" id="webTitle" placeholder="给这个知识命名">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="cancelWebCapture">取消</button>
+                <button class="btn btn-primary" id="confirmWebCapture">采集</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

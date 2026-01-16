@@ -1,0 +1,21 @@
+# L2 行为层 (Procedural Memory)
+
+input: [L1沉淀的重复行为模式, 操作习惯]
+output: [行为预测, 个性化建议]
+storage:
+  work_habits:
+    - "Sovereignty Slot: 每日优先支付自己1小时 (Q2 Core Venture)"
+    - "Brain Dump: 遇到焦虑/杂念立刻输入 SecondMe，不占用大脑内存"
+    - "Emotional Regulation: 触发负面情绪时执行 Permission -> Separation -> Focus"
+  communication_style: "Candid (坦诚), Direct (直接), Context-Rich (语境丰富), CEO-Level (高维)"
+  tool_preferences:
+    - "SecondMe Memory System (Extrenal Brain)"
+    - "ComfyUI/Apify (New Tech Stack)"
+    - "Cursor (Coding Partner)"
+  time_patterns:
+    morning: "Deep Work (Sovereignty Slot)"
+    afternoon: "Execution & Coordination"
+    evening: "Review & Family Time"
+settlement_rules:
+  - 发现稳定的思维模式 -> 沉淀为认知模式
+  - 季度 review 时人工确认

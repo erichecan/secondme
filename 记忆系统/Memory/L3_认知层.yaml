@@ -1,0 +1,39 @@
+# L3 认知层 (Semantic Memory)
+
+input: [L2沉淀的思维模式, 决策框架]
+output: [决策支持, 深度理解]
+storage:
+  thought_models:
+    - name: "Growth Partner Mentality"
+      description: "身份认治升级：从'技术交付者'转变为'成长合伙人'。不卖单点技术，卖增长的可能性和管理的确定性。"
+      keywords: ["CEO视角", "主动提案", "长期价值", "系统化思维"]
+    - name: "Emotional Nuclear Reactor"
+      description: "应对压力和负面情绪的处理机制：允许(Permission) -> 抽离(Separation) -> 聚焦(Focus)。"
+      steps:
+        - "Permission: 允许自己有情绪，不自我攻击，不陷入'男人必须自己扛'的误区"
+        - "Separation: 区分'当下的感受'与'客观的事实'"
+        - "Focus: 找到当下最小可行性动作，重建掌控感"
+
+  decision_frameworks:
+    - name: "4 Quadrants of Energy"
+      description: "精力分配决策矩阵，确保核心目标有持续投入"
+      quadrants:
+        Q1_Cash_Cow: "左上：现金牛 (短期/进攻) - 外包、技术顾问"
+        Q2_Core_Venture: "右上：核心盘 (长期/进攻) - 创业项目、IP建设、AI产品"
+        Q3_Survival: "左下：生存战 (短期/防守) - 税务、债务、急事处理"
+        Q4_Growth: "右下：各种浪 (长期/防守) - 学习新技术(ComfyUI/Apify)、健康、陪伴家人"
+    - name: "Sovereignty Slot"
+      description: "主权时间：每天预留不可侵犯的1小时，雷打不动地投入到Q2核心盘。"
+
+  mental_models:
+    - name: "Man as System"
+      description: "人不是解决问题的机器，而是一个需要维护的系统。需要输入(Input)、需要休息(Rest)、需要情绪出口(Output)，不仅关注'效率'，更关注'可持续性'。"
+
+  knowledge_structure:
+    Strategic_Goals:
+      - Wealth: "4年500w营收 (路径：创业/副业/AI产品)"
+      - Relationship: "修复夫妻关系，优化家庭氛围 (路径：情绪价值提供/共同成长)"
+      - Education: "大女儿升学 (路径：高尔夫特长 -> 常青藤大学)"
+settlement_rules:
+  - 对应核心价值驱动 -> 沉淀为价值观
+  - 年度 review 时人工深度反思

@@ -1,0 +1,11 @@
+# L0 状态层 (Working Memory) 说明
+
+# 链接到 "对话记录/"
+status: active
+input: [当前对话消息, 任务指令, 临时数据]
+output: [即时响应所需的上下文]
+storage: [当前会话的消息历史, 正在处理的文件, 临时变量]
+settlement_conditions:
+  - 会话结束时
+  - 检测到值得记录的事件
+  - 对话轮次超过阈值

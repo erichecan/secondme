@@ -1,0 +1,8 @@
+name: capture_idea
+description: "Captures an idea into the inbox"
+steps:
+  - skill: memo_skills.save_to_inbox
+    args:
+      content: "{{input.content}}"
+      type: "idea"
+      source: "workflow_test"

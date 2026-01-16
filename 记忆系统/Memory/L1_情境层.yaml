@@ -1,0 +1,69 @@
+# L1 情境层 (Episodic Memory)
+
+# ✅ 已记录今天的对话
+last_update: 2026-01-03
+input: [L0沉淀的对话摘要, 事件记录, 项目进展]
+output: [近期上下文]
+storage:
+  episodic_summaries:
+    - date: 2026-01-11
+      topic: "Wealth Strategy Deep Dive (Manus Conversation)"
+      summary: "Detailed 3-phase roadmap for 1000w in 4 years. Focus on Toronto Chinese market, AI booking SaaS for beauty industry, and content engine strategy."
+      key_points:
+        - "Phase 1: 产品+技术合伙人 (诊断钩子模型)"
+        - "Phase 2: AI 预约 SaaS (美容/美甲/按摩 + 微信/小红书)"
+        - "Phase 3: YouTube/小红书内容引擎 (无脸频道策略)"
+        - "核心策略: 认知套利 + 90天循环 + 复利效应"
+      artifacts_created:
+        - "/Users/eric/Desktop/secondme/记忆系统/对话记录/2026-01-11_Manus_Wealth_Strategy.md"
+    - date: 2026-01-11
+      topic: "System Reset & Identity Upgrade (The 'Growth Partner' Shift)"
+      summary: "Defined the 'Growth Partner' identity and 4-year strategic goals (500w/Family/Education). Established the 'SecondMe' memory system as the core operating system."
+      key_points:
+        - "Identity: Technician -> Growth Partner (Selling Growth & Certainty)"
+        - "Mechanism: Permission -> Separation -> Focus (Emotional Nuclear Reactor)"
+        - "Goals: Wealth (500w), Family (Repair), Education (Golf -> Ivy)"
+    - date: 2026-01-03
+      topic: "Ranking Site Project (Legacy Context)"
+      summary: "Explored SEO ranking site model. Status: On Hold for Core Venture focus."
+  
+  current_project_status:
+    SecondMe_System:
+      status: "Operational (Digital Twin Active)"
+      next_steps: ["GCP API fully integrated", "Orchestrator running daily at 7AM"]
+    Wealth_Generation:
+      status: "Planning -> Execution"
+      focus: "Phase 1: 产品+技术合伙人 targeting Toronto Chinese businesses"
+      target: "1000w/4yr (Upgraded from 500w)"
+      immediate_action: "90天循环: 获取第一个付费诊断客户"
+    Family_Restoration:
+      status: "Active"
+      focus: "Emotional Value Provision & Quality Time"
+    Education_Golf:
+      status: "Active"
+      focus: "Ivy League Path for Eldest Daughter via Golf"
+  
+  recent_decisions:
+    - date: 2026-01-11
+      decision: "Upgrade wealth target from 500w to 1000w/4yr"
+      context: "Based on detailed Manus strategy session"
+      status: "Integrated into Memory"
+    - date: 2026-01-11
+      decision: "Adopt 'Growth Partner' Identity as the core operating system"
+      context: "Shift from passive execution to active leadership in own life"
+      status: "Implemented in Memory System"
+  
+  todo_list:
+    - item: "90天循环: 获取第一个付费诊断客户"
+      priority: "P0"
+      created: 2026-01-11
+    - item: "定义'商业数字化诊断'服务产品"
+      priority: "P1"
+      created: 2026-01-11
+    - item: "Execute first 'Sovereignty Slot' session"
+      priority: "P1"
+      created: 2026-01-11
+
+settlement_rules:
+  - 同一行为模式出现3次以上 -> 沉淀为习惯
+  - 超过30天自动归档

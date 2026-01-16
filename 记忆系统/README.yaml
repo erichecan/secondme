@@ -1,0 +1,13 @@
+# AI Memory System 完整框架设计文档
+
+version: 1.0
+description: 本文档描述了 AI 记忆系统的分层架构与运行逻辑。
+layers:
+  L0: 状态层 (Working Memory)
+  L1: 情境层 (Episodic Memory)
+  L2: 行为层 (Procedural Memory)
+  L3: 认知层 (Semantic Memory)
+  L4: 核心层 (Core Identity)
+maintenance:
+  - 定期进行 L1-L2 沉淀
+  - 季度/年度进行深度复盘

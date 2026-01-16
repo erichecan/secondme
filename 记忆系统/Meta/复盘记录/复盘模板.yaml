@@ -1,0 +1,13 @@
+# 复盘模板
+
+daily_review:
+  tasks_completed: []
+  insights_found: []
+  next_steps: []
+weekly_review:
+  project_progress: ""
+  habit_shifts: []
+  adjustment_needed: false
+quarterly_review:
+  cognitive_model_updates: []
+  alignment_score: 0

@@ -1,0 +1,29 @@
+{
+  "topic": "herman miller aeron",
+  "generated_at": "2026-01-15T07:44:51.764022",
+  "seo_hook": "The Scientific Guide to Herman Miller Aeron (2026)",
+  "user_questions": [
+    "Is the herman miller aeron worth it?",
+    "Common problems?"
+  ],
+  "competitors": [
+    {
+      "name": "Premium herman miller aeron",
+      "badge": "Pro Choice",
+      "image": "https://i.pinimg.com/originals/2f/51/16/2f511620033033757b7f708a457c41fc.png",
+      "price": "$$$"
+    },
+    {
+      "name": "Budget herman miller aeron",
+      "badge": "Value Pick",
+      "image": "/images/desk-hero.png",
+      "price": "$$$"
+    }
+  ],
+  "key_pain_points": [
+    "Durability concerns",
+    "Price vs Value",
+    "Assembly difficulty"
+  ],
+  "verdict": "Based on our triangulation, the premium option offers 2x the warranty of budget models."
+}
