@@ -29,7 +29,7 @@ gcloud run deploy $SERVICE_NAME \
   --platform managed \
   --region $REGION \
   --allow-unauthenticated \
-  --set-env-vars DATABASE_URL="$DATABASE_URL" \
+  --set-env-vars DATABASE_URL="$DATABASE_URL",GEMINI_API_KEY="$GEMINI_API_KEY" \
   --project $PROJECT_ID
 
 echo "✅ Deployment Complete!"

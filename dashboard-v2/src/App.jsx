@@ -1,36 +1,70 @@
 import React, { useState, useEffect } from 'react';
 import Sidebar from './components/Sidebar';
 import TaskCard from './components/TaskCard';
+import TaskListView from './components/TaskListView';
+import TaskKanbanView from './components/TaskKanbanView';
+import CreateTaskModal from './components/CreateTaskModal';
+import TaskDetailModal from './components/TaskDetailModal';
+import FlowSession from './components/FlowSession';
+import KnowledgeView from './components/KnowledgeView';
+import { Loader2, Plus, LayoutGrid, List, Kanban } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, RefreshCw, Loader2 } from 'lucide-react';
 
-function App() {
-  const [activeTab, setActiveTab] = useState('ideas');
+const App = () => {
+  const [activeTab, setActiveTab] = useState(() => localStorage.getItem('secondme_active_tab') || 'ideas');
+
+  useEffect(() => {
+    localStorage.setItem('secondme_active_tab', activeTab);
+  }, [activeTab]);
+  const [viewMode, setViewMode] = useState('grid'); // grid, list, kanban
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  // Fetch data from local backend
-  const fetchData = async () => {
+  // Cloud Brain URL
+  const API_BASE = window.location.hostname === 'localhost'
+    ? 'http://localhost:8000'
+    : 'https://secondme-brain-547318332290.us-central1.run.app';
+
+  // Modal States
+  const [showCreateModal, setShowCreateModal] = useState(false);
+  const [selectedTask, setSelectedTask] = useState(null);
+  const [flowTask, setFlowTask] = useState(null);
+
+  const fetchItems = async () => {
+    // If activeTab is 'knowledge', we don't need to fetch standard items here, 
+    // KnowledgeView handles its own fetching. But let's keeping consistent pattern if possible.
+    // Actually, KnowledgeView self-fetches. So we can skip fetching if tab is knowledge.
+    if (activeTab === 'knowledge' || activeTab === 'flow') {
+      setItems([]);
+      return;
+    }
+
     setLoading(true);
     try {
-      let type = 'idea';
-      if (activeTab === 'tasks') type = 'task';
-      if (activeTab === 'knowledge') type = 'bookmark';
-
-      // If we are on Flow or Settings, maybe we fetch distinct data or nothing for now
-      if (activeTab === 'flow' || activeTab === 'settings') {
-        // Temporarily show ideas for flow layout demo
-        type = 'idea';
+      let endpoint = '';
+      if (activeTab === 'tasks') {
+        // For Kanban, we want to see 'Done' tasks too.
+        if (viewMode === 'kanban') {
+          endpoint = `${API_BASE}/api/tasks?status=all`;
+        } else {
+          endpoint = `${API_BASE}/api/tasks`; // Default: pending + in_progress
+        }
+      } else {
+        // Legacy fallback for ideas
+        endpoint = `${API_BASE}/api/inbox/idea`;
       }
 
-      // Cloud Brain URL
-      const API_BASE = "https://secondme-brain-547318332290.us-central1.run.app";
-      const res = await fetch(`${API_BASE}/api/inbox/${type}`);
+      const res = await fetch(endpoint);
       const data = await res.json();
-      setItems(data.items || []);
+
+      // Normalize data structure
+      let fetchedItems = [];
+      if (data.tasks) fetchedItems = data.tasks;
+      else if (data.items) fetchedItems = data.items;
+
+      setItems(fetchedItems || []);
     } catch (err) {
-      console.error("Failed to fetch", err);
-      // Fallback for demo if server offline
+      console.error(err);
       setItems([]);
     } finally {
       setLoading(false);
@@ -38,42 +72,70 @@ function App() {
   };
 
   useEffect(() => {
-    if (['tasks', 'ideas', 'knowledge'].includes(activeTab)) {
-      fetchData();
-    }
-  }, [activeTab]);
+    fetchItems();
+  }, [activeTab, viewMode]);
 
   return (
     <div className="flex h-screen w-full bg-black overflow-hidden relative font-mono">
       {/* Background Grid */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(20,20,20,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(20,20,20,0.5)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
 
-      {/* Sidebar */}
       <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
 
-      {/* Main Content */}
       <main className="flex-1 h-full overflow-hidden flex flex-col relative z-10">
-        {/* Header */}
         <header className="h-20 px-8 flex items-center justify-between border-b border-[#333] bg-black/50 backdrop-blur-sm">
           <div>
-            <h2 className="text-3xl font-black text-white uppercase tracking-tighter">{activeTab}</h2>
-            <p className="text-xs text-[#666] uppercase tracking-widest mt-1">Local Brain Node: Active</p>
+            <h2 className="text-white text-lg font-bold uppercase tracking-widest">
+              {activeTab}
+            </h2>
+            <p className="text-[#555] text-xs">System Status: <span className="text-green-500">Online</span></p>
           </div>
-          <div className="flex gap-3">
-            <button
-              onClick={fetchData}
-              className="p-2 rounded border border-[#333] text-gray-400 hover:text-[#FFD700] hover:border-[#FFD700] transition-colors"
-            >
-              <RefreshCw size={20} className={loading ? "animate-spin" : ""} />
-            </button>
-            <button className="flex items-center gap-2 px-6 py-2 bg-[#FFD700] hover:bg-[#E5C100] text-black rounded transition-colors font-bold uppercase text-sm tracking-wider">
-              <Plus size={18} />
-              <span>Create</span>
-            </button>
+
+          <div className="flex items-center gap-4">
+            {/* View Switcher */}
+            {activeTab === 'tasks' && (
+              <div className="flex bg-[#111] rounded-lg p-1 border border-[#333] mr-4">
+                <button
+                  onClick={() => setViewMode('grid')}
+                  className={`p-1.5 rounded transition-all ${viewMode === 'grid' ? 'bg-[#333] text-white' : 'text-gray-500 hover:text-gray-300'}`}
+                  title="Grid View"
+                >
+                  <LayoutGrid size={16} />
+                </button>
+                <button
+                  onClick={() => setViewMode('list')}
+                  className={`p-1.5 rounded transition-all ${viewMode === 'list' ? 'bg-[#333] text-white' : 'text-gray-500 hover:text-gray-300'}`}
+                  title="List View"
+                >
+                  <List size={16} />
+                </button>
+                <button
+                  onClick={() => setViewMode('kanban')}
+                  className={`p-1.5 rounded transition-all ${viewMode === 'kanban' ? 'bg-[#333] text-white' : 'text-gray-500 hover:text-gray-300'}`}
+                  title="Kanban Board"
+                >
+                  <Kanban size={16} />
+                </button>
+              </div>
+            )}
+
+            {/* Only show Create button for Tasks for now, valid for Ideas later too */}
+            {(activeTab === 'tasks' || activeTab === 'ideas') && (
+              <button
+                onClick={() => setShowCreateModal(true)}
+                className="flex items-center gap-2 bg-[#FFD700] text-black px-4 py-2 rounded text-sm font-bold hover:bg-[#ffed4a] transition-colors"
+              >
+                <Plus size={16} />
+                <span>Create</span>
+              </button>
+            )}
+
+            <div className="w-10 h-10 rounded-full bg-[#222] border border-[#333] flex items-center justify-center text-gray-400">
+              E
+            </div>
           </div>
         </header>
 
-        {/* Content Scroll View */}
         <div className="flex-1 overflow-y-auto p-8 custom-scrollbar">
           {loading ? (
             <div className="flex flex-col justify-center items-center h-64 text-[#FFD700]">
@@ -81,31 +143,94 @@ function App() {
               <span className="text-xs uppercase tracking-widest">Accessing Neural Core...</span>
             </div>
           ) : (
-            <motion.div
-              layout
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-            >
-              <AnimatePresence>
-                {items.length > 0 ? (
-                  items.map((item, idx) => (
-                    <TaskCard key={idx} task={item} />
-                  ))
-                ) : (
-                  <div className="col-span-full flex flex-col items-center justify-center text-gray-500 py-20">
-                    <div className="w-16 h-16 rounded border-2 border-dashed border-[#333] flex items-center justify-center mb-4">
-                      <Plus size={24} className="opacity-50" />
+            <>
+              {/* Placeholders for Future Modules */}
+              {activeTab === 'flow' && (
+                <div className="text-center py-20">
+                  {/* Flow Tab Landing - Could show history or active flow button */}
+                  <h3 className="text-2xl text-gray-500 font-light mb-2">Deep Work Engine</h3>
+                  <p className="text-gray-600 mb-6">Select a task from "Tasks" to enter Flow Mode.</p>
+                  <button onClick={() => setActiveTab('tasks')} className="text-[#FFD700] underline">Go to Tasks</button>
+                </div>
+              )}
+
+              {activeTab === 'knowledge' && (
+                <KnowledgeView />
+              )}
+
+              {/* Views */}
+              {activeTab === 'tasks' && (
+                <>
+                  {viewMode === 'grid' && (
+                    <AnimatePresence>
+                      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {items.map((item, idx) => (
+                          <TaskCard
+                            key={item.id || idx}
+                            item={item}
+                            onClick={(task) => setSelectedTask(task)}
+                          />
+                        ))}
+                      </motion.div>
+                    </AnimatePresence>
+                  )}
+                  {viewMode === 'list' && (
+                    <TaskListView items={items} onSelectTask={setSelectedTask} />
+                  )}
+                  {viewMode === 'kanban' && (
+                    <div className="h-full">
+                      <TaskKanbanView items={items} onSelectTask={setSelectedTask} />
                     </div>
-                    <p className="uppercase tracking-widest text-xs">No data stream</p>
-                    <p className="text-[10px] mt-2 text-[#444]">Check backend connection: http://localhost:8000</p>
-                  </div>
-                )}
-              </AnimatePresence>
-            </motion.div>
+                  )}
+                </>
+              )}
+
+              {/* Ideas */}
+              {activeTab === 'ideas' && (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {items.map((item, idx) => (
+                    <TaskCard
+                      key={item.id || idx}
+                      item={item}
+                      onClick={(task) => setSelectedTask(task)}
+                    />
+                  ))}
+                </div>
+              )}
+            </>
           )}
         </div>
       </main>
+
+      {/* Modals */}
+      {showCreateModal && (
+        <CreateTaskModal
+          onClose={() => setShowCreateModal(false)}
+          onTaskCreated={fetchItems}
+          defaultType={activeTab === 'ideas' ? 'idea' : 'task'}
+        />
+      )}
+
+      {selectedTask && (
+        <TaskDetailModal
+          task={selectedTask}
+          onClose={() => setSelectedTask(null)}
+          onUpdate={fetchItems}
+          onStartFlow={(task) => setFlowTask(task)}
+        />
+      )}
+
+      {/* Flow Session Overlay */}
+      {flowTask && (
+        <FlowSession
+          task={flowTask}
+          onClose={() => setFlowTask(null)}
+          API_BASE={API_BASE}
+        />
+      )}
+
     </div>
   );
-}
+};
 
 export default App;

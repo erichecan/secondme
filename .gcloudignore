@@ -3,7 +3,7 @@
 node_modules
 websites/
 dashboard/
-dashboard-v2/
+# dashboard-v2/  <-- Commented out to allow upload
 venv/
 __pycache__/
 *.pyc

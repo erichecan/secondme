@@ -8,3 +8,4 @@ pyyaml
 requests
 pydantic
 openai
+google-generativeai

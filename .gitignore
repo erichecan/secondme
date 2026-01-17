@@ -16,3 +16,8 @@ node_modules/
 # Build vars
 dist/
 build/
+
+# Secrets
+skills/config/*.json
+skills/config/token.pickle
+
