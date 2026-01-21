@@ -1,36 +1,72 @@
 {
-  "topic": "standing desk",
-  "generated_at": "2026-01-15T01:00:42.110499",
-  "seo_hook": "The Scientific Guide to Best Standing Desk 2026",
-  "target_audience": "Uncompromising professionals",
-  "key_pain_points": [
-    "wobbly at max height",
-    "instructions unclear",
-    "shipping delayed"
-  ],
+  "topic": "Standing Desk",
+  "generated_at": "2026-01-18T23:20:11.087959",
+  "seo_hook": "The Scientific Guide to Standing Desk (2026)",
   "user_questions": [
-    "Why is this so expensive?",
-    "Does it wobble?"
+    "Is it worth it?",
+    "Which one is best?",
+    "Waste of money?"
   ],
-  "recommended_brands": [
+  "competitors": [
     {
-      "name": "Uplift",
-      "image": "https://m.media-amazon.com/images/I/61NEJ6ATttL._AC_SL1500_.jpg"
+      "name": "Logitech Standing Desk Pro",
+      "badge": "Premium Choice",
+      "price": "$$$",
+      "specs": {
+        "Rating": "4.8"
+      }
     },
     {
-      "name": "Flexispot",
-      "image": "/images/desk-hero.png"
+      "name": "Anker Standing Desk Plus",
+      "badge": "Best Value",
+      "price": "$$",
+      "specs": {
+        "Rating": "4.5"
+      }
     },
     {
-      "name": "IKEA",
-      "image": "https://www.ikea.com/au/en/images/products/skarsta-desk-sit-stand-white__0780162_pe759865_s5.jpg?f=m"
+      "name": "Basics Standing Desk",
+      "badge": "Budget Pick",
+      "price": "$",
+      "specs": {
+        "Rating": "4.2"
+      }
     }
   ],
-  "structure": [
-    "Introduction: The VettLab Standard",
-    "Methodology: How We Test",
-    "Deep Dive Reviews",
-    "Buying Guide: What Matters",
-    "FAQ: Real User Questions Answered"
-  ]
+  "key_pain_points": [
+    "Inconsistent Quality Control (Common)",
+    "Durability Concerns"
+  ],
+  "forum_threads": [
+    {
+      "title": "Review: Standing Desk from Shopee worth \u20b13,571",
+      "snippet": "Ive seen some peepa asking for good or affordable standing desks, so I just wanted to share this budget-friendly one I got online. Hope it helps!\n\nGot this from Shopee, and honestly, sulit naman siya.",
+      "link": "https://www.reddit.com/r/buhaydigital/comments/1ohza81/review_standing_desk_from_shopee_worth_3571/"
+    },
+    {
+      "title": "Reddit Thread",
+      "snippet": "Aside dun sa two tabletops, may other cons pa ba? Sturdy naman yung table?\n\n  \nLink naman please..",
+      "link": "https://www.reddit.com/r/buhaydigital/comments/1ohza81/review_standing_desk_from_shopee_worth_3571/nlrq0z3/"
+    },
+    {
+      "title": "Reddit Thread",
+      "snippet": "Sturdy but monitors wobble when using mouse. Need iipit from both sides or bar sa gitna.\n\nIf you dont mind na gumagalaw monitor mo when you move your mouse a lot it's a decent table.",
+      "link": "https://www.reddit.com/r/buhaydigital/comments/1ohza81/review_standing_desk_from_shopee_worth_3571/nlru6dd/"
+    }
+  ],
+  "video_reviews": [
+    {
+      "title": "I Compared the MOST POPULAR Standing Desks - Vernal vs Uplift vs Flexispot vs DeskHaus",
+      "channel": "Ahnestly",
+      "thumbnail": "https://i.ytimg.com/vi/lhcXiXx8DlQ/maxresdefault.jpg",
+      "link": "https://www.youtube.com/watch?v=lhcXiXx8DlQ"
+    },
+    {
+      "title": "These Are The Best Standing Desks For 2026",
+      "channel": "The Chris Review",
+      "thumbnail": "https://i.ytimg.com/vi/8FmYE2on6ng/maxresdefault.jpg",
+      "link": "https://www.youtube.com/watch?v=8FmYE2on6ng"
+    }
+  ],
+  "verdict": "Hybrid Intelligence suggests Logitech Standing Desk Pro."
 }

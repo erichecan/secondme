@@ -16,6 +16,13 @@ storage:
         - "核心策略: 认知套利 + 90天循环 + 复利效应"
       artifacts_created:
         - "/Users/eric/Desktop/secondme/记忆系统/对话记录/2026-01-11_Manus_Wealth_Strategy.md"
+    - date: 2026-01-18
+      topic: "System Architecture Refactoring"
+      summary: "Restructured 'secondme' directory to include a dedicated 'projects' folder. Moved 'websites/furniture-mag' to 'projects/vettlab'. Decision made to maintain context (Input) while improving order."
+      key_points:
+        - "Unified Project Location: /secondme/projects/"
+        - "Renamed Legacy Project: furniture-mag -> vettlab"
+        - "Meta-Principle: Order + Context > Isolation"
     - date: 2026-01-11
       topic: "System Reset & Identity Upgrade (The 'Growth Partner' Shift)"
       summary: "Defined the 'Growth Partner' identity and 4-year strategic goals (500w/Family/Education). Established the 'SecondMe' memory system as the core operating system."
@@ -29,8 +36,12 @@ storage:
   
   current_project_status:
     SecondMe_System:
-      status: "Operational (Digital Twin Active)"
+      status: "Operational"
       next_steps: ["GCP API fully integrated", "Orchestrator running daily at 7AM"]
+    VettLab_Project:
+      status: "Deployed (Live)"
+      path: "/secondme/projects/vettlab"
+      focus: "Monetization (Amazon/AdSense) & Content"
     Wealth_Generation:
       status: "Planning -> Execution"
       focus: "Phase 1: 产品+技术合伙人 targeting Toronto Chinese businesses"

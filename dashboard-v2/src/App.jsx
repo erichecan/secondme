@@ -49,6 +49,8 @@ const App = () => {
         } else {
           endpoint = `${API_BASE}/api/tasks`; // Default: pending + in_progress
         }
+      } else if (activeTab === 'snoozed') {
+        endpoint = `${API_BASE}/api/tasks?status=snoozed`;
       } else {
         // Legacy fallback for ideas
         endpoint = `${API_BASE}/api/inbox/idea`;
@@ -76,71 +78,71 @@ const App = () => {
   }, [activeTab, viewMode]);
 
   return (
-    <div className="flex h-screen w-full bg-black overflow-hidden relative font-mono">
+    <div className="flex flex-col md:flex-row h-screen w-full bg-black overflow-hidden relative font-mono">
       {/* Background Grid */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(20,20,20,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(20,20,20,0.5)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
 
       <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
 
-      <main className="flex-1 h-full overflow-hidden flex flex-col relative z-10">
-        <header className="h-20 px-8 flex items-center justify-between border-b border-[#333] bg-black/50 backdrop-blur-sm">
-          <div>
-            <h2 className="text-white text-lg font-bold uppercase tracking-widest">
+      <main className="flex-1 h-full overflow-hidden flex flex-col relative z-10 mb-20 md:mb-0">
+        <header className="h-16 md:h-20 px-4 md:px-8 flex items-center justify-between border-b border-[#333] bg-black/50 backdrop-blur-sm">
+          <div className="flex flex-col">
+            <h2 className="text-white text-sm md:text-lg font-bold uppercase tracking-widest leading-none">
               {activeTab}
             </h2>
-            <p className="text-[#555] text-xs">System Status: <span className="text-green-500">Online</span></p>
+            <p className="text-[#555] text-[10px] hidden sm:block">System Status: <span className="text-green-500">Online</span></p>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 md:gap-4">
             {/* View Switcher */}
             {activeTab === 'tasks' && (
-              <div className="flex bg-[#111] rounded-lg p-1 border border-[#333] mr-4">
+              <div className="hidden sm:flex bg-[#111] rounded-lg p-1 border border-[#333] mr-2">
                 <button
                   onClick={() => setViewMode('grid')}
-                  className={`p-1.5 rounded transition-all ${viewMode === 'grid' ? 'bg-[#333] text-white' : 'text-gray-500 hover:text-gray-300'}`}
+                  className={`p-1 md:p-1.5 rounded transition-all ${viewMode === 'grid' ? 'bg-[#333] text-white' : 'text-gray-500 hover:text-gray-300'}`}
                   title="Grid View"
                 >
-                  <LayoutGrid size={16} />
+                  <LayoutGrid size={14} />
                 </button>
                 <button
                   onClick={() => setViewMode('list')}
-                  className={`p-1.5 rounded transition-all ${viewMode === 'list' ? 'bg-[#333] text-white' : 'text-gray-500 hover:text-gray-300'}`}
+                  className={`p-1 md:p-1.5 rounded transition-all ${viewMode === 'list' ? 'bg-[#333] text-white' : 'text-gray-500 hover:text-gray-300'}`}
                   title="List View"
                 >
-                  <List size={16} />
+                  <List size={14} />
                 </button>
                 <button
                   onClick={() => setViewMode('kanban')}
-                  className={`p-1.5 rounded transition-all ${viewMode === 'kanban' ? 'bg-[#333] text-white' : 'text-gray-500 hover:text-gray-300'}`}
+                  className={`p-1 md:p-1.5 rounded transition-all ${viewMode === 'kanban' ? 'bg-[#333] text-white' : 'text-gray-500 hover:text-gray-300'}`}
                   title="Kanban Board"
                 >
-                  <Kanban size={16} />
+                  <Kanban size={14} />
                 </button>
               </div>
             )}
 
             {/* Only show Create button for Tasks for now, valid for Ideas later too */}
-            {(activeTab === 'tasks' || activeTab === 'ideas') && (
+            {(activeTab === 'tasks' || activeTab === 'ideas' || activeTab === 'snoozed') && (
               <button
                 onClick={() => setShowCreateModal(true)}
-                className="flex items-center gap-2 bg-[#FFD700] text-black px-4 py-2 rounded text-sm font-bold hover:bg-[#ffed4a] transition-colors"
+                className="flex items-center gap-1 md:gap-2 bg-[#FFD700] text-black px-3 md:px-4 py-1.5 md:py-2 rounded text-xs md:text-sm font-bold hover:bg-[#ffed4a] transition-colors shadow-[0_0_15px_rgba(255,215,0,0.2)]"
               >
-                <Plus size={16} />
-                <span>Create</span>
+                <Plus size={14} />
+                <span className="hidden xs:inline">Create</span>
               </button>
             )}
 
-            <div className="w-10 h-10 rounded-full bg-[#222] border border-[#333] flex items-center justify-center text-gray-400">
+            <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-[#222] border border-[#333] flex items-center justify-center text-gray-400 text-xs md:text-base">
               E
             </div>
           </div>
         </header>
 
-        <div className="flex-1 overflow-y-auto p-8 custom-scrollbar">
+        <div className="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
           {loading ? (
             <div className="flex flex-col justify-center items-center h-64 text-[#FFD700]">
               <Loader2 className="animate-spin mb-2" size={32} />
-              <span className="text-xs uppercase tracking-widest">Accessing Neural Core...</span>
+              <span className="text-[10px] md:text-xs uppercase tracking-widest">Accessing Neural Core...</span>
             </div>
           ) : (
             <>
@@ -159,7 +161,7 @@ const App = () => {
               )}
 
               {/* Views */}
-              {activeTab === 'tasks' && (
+              {(activeTab === 'tasks' || activeTab === 'snoozed') && (
                 <>
                   {viewMode === 'grid' && (
                     <AnimatePresence>

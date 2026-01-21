@@ -14,12 +14,19 @@ from datetime import datetime
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("SecondMe-Server")
 
-app = FastAPI(title="SecondMe Local Brain")
+app = FastAPI(title="SecondMe Brain (Cloud)")
 
-# CORS for Chrome Extension
+# CORS configuration
+origins = [
+    "https://sm.vettlab.com",
+    "http://localhost:5173",
+    "http://localhost:3000",
+    "https://secondme-brain-547318332290.us-central1.run.app",
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # In local dev, allow all. refine for production.
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -39,14 +46,9 @@ class CaptureRequest(BaseModel):
 from server.utils import run_skill_func
 from server.engine import WorkflowEngine
 
-# ... (logging setup) ...
-
-app = FastAPI(title="SecondMe Local Brain")
+# Logic initialization
 engine = WorkflowEngine()
 
-# ... (CORS and Scheduler) ...
-
-# ... (Models) ...
 
 # --- Routes ---
 
@@ -174,7 +176,7 @@ async def create_task(task_in: TaskCreate):
         )
         
         # Intelligent Evaluation (If fields are missing)
-        db_task = TodoEngine.evaluate_task(db_task)
+        db_task = await TodoEngine.evaluate_task(db_task)
         
         session.add(db_task)
         await session.commit()
@@ -384,7 +386,7 @@ async def promote_inbox_item(item_id: int):
             quadrant="Q2_PLAN"
         )
         
-        new_task = TodoEngine.evaluate_task(new_task)
+        new_task = await TodoEngine.evaluate_task(new_task)
         
         session.add(new_task)
         await session.delete(item)

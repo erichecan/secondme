@@ -1,0 +1,135 @@
+[
+    {
+        "id": "sub-1",
+        "textEn": "I",
+        "textZh": "我",
+        "image": "https://raw.githubusercontent.com/TarikUL/font-awesome-fluent-emoji/master/assets/3d/person_standing.png",
+        "category": "subject"
+    },
+    {
+        "id": "sub-2",
+        "textEn": "You",
+        "textZh": "你",
+        "image": "https://raw.githubusercontent.com/TarikUL/font-awesome-fluent-emoji/master/assets/3d/index_pointing_at_the_viewer.png",
+        "category": "subject"
+    },
+    {
+        "id": "sub-3",
+        "textEn": "Dad",
+        "textZh": "爸爸",
+        "image": "https://raw.githubusercontent.com/TarikUL/font-awesome-fluent-emoji/master/assets/3d/man.png",
+        "category": "subject"
+    },
+    {
+        "id": "sub-4",
+        "textEn": "Mom",
+        "textZh": "妈妈",
+        "image": "https://raw.githubusercontent.com/TarikUL/font-awesome-fluent-emoji/master/assets/3d/woman.png",
+        "category": "subject"
+    },
+    {
+        "id": "sub-5",
+        "textEn": "Audrey",
+        "textZh": "Audrey",
+        "image": "https://raw.githubusercontent.com/TarikUL/font-awesome-fluent-emoji/master/assets/3d/girl.png",
+        "category": "subject"
+    },
+    {
+        "id": "verb-1",
+        "textEn": "Want",
+        "textZh": "想要",
+        "image": "https://raw.githubusercontent.com/TarikUL/font-awesome-fluent-emoji/master/assets/3d/palms_up_together.png",
+        "category": "verb"
+    },
+    {
+        "id": "verb-2",
+        "textEn": "Eat",
+        "textZh": "吃",
+        "image": "https://raw.githubusercontent.com/TarikUL/font-awesome-fluent-emoji/master/assets/3d/fork_and_knife_with_plate.png",
+        "category": "verb"
+    },
+    {
+        "id": "verb-3",
+        "textEn": "Drink",
+        "textZh": "喝",
+        "image": "https://raw.githubusercontent.com/TarikUL/font-awesome-fluent-emoji/master/assets/3d/cup_with_straw.png",
+        "category": "verb"
+    },
+    {
+        "id": "verb-4",
+        "textEn": "See",
+        "textZh": "看",
+        "image": "https://raw.githubusercontent.com/TarikUL/font-awesome-fluent-emoji/master/assets/3d/eyes.png",
+        "category": "verb"
+    },
+    {
+        "id": "verb-5",
+        "textEn": "Go",
+        "textZh": "去",
+        "image": "https://raw.githubusercontent.com/TarikUL/font-awesome-fluent-emoji/master/assets/3d/rocket.png",
+        "category": "verb"
+    },
+    {
+        "id": "verb-6",
+        "textEn": "Play",
+        "textZh": "玩",
+        "image": "https://raw.githubusercontent.com/TarikUL/font-awesome-fluent-emoji/master/assets/3d/teddy_bear.png",
+        "category": "verb"
+    },
+    {
+        "id": "obj-1",
+        "textEn": "Apple",
+        "textZh": "苹果",
+        "image": "https://raw.githubusercontent.com/TarikUL/font-awesome-fluent-emoji/master/assets/3d/red_apple.png",
+        "category": "object"
+    },
+    {
+        "id": "obj-2",
+        "textEn": "Banana",
+        "textZh": "香蕉",
+        "image": "https://raw.githubusercontent.com/TarikUL/font-awesome-fluent-emoji/master/assets/3d/banana.png",
+        "category": "object"
+    },
+    {
+        "id": "obj-3",
+        "textEn": "Cookie",
+        "textZh": "饼干",
+        "image": "https://raw.githubusercontent.com/TarikUL/font-awesome-fluent-emoji/master/assets/3d/cookie.png",
+        "category": "object"
+    },
+    {
+        "id": "obj-4",
+        "textEn": "Water",
+        "textZh": "水",
+        "image": "https://raw.githubusercontent.com/TarikUL/font-awesome-fluent-emoji/master/assets/3d/droplet.png",
+        "category": "object"
+    },
+    {
+        "id": "obj-5",
+        "textEn": "Park",
+        "textZh": "公园",
+        "image": "https://raw.githubusercontent.com/TarikUL/font-awesome-fluent-emoji/master/assets/3d/national_park.png",
+        "category": "object"
+    },
+    {
+        "id": "obj-6",
+        "textEn": "Toy",
+        "textZh": "玩具",
+        "image": "https://raw.githubusercontent.com/TarikUL/font-awesome-fluent-emoji/master/assets/3d/robot.png",
+        "category": "object"
+    },
+    {
+        "id": "obj-7",
+        "textEn": "Ice Cream",
+        "textZh": "冰淇淋",
+        "image": "https://raw.githubusercontent.com/TarikUL/font-awesome-fluent-emoji/master/assets/3d/soft_ice_cream.png",
+        "category": "object"
+    },
+    {
+        "id": "obj-8",
+        "textEn": "iPad",
+        "textZh": "iPad",
+        "image": "https://raw.githubusercontent.com/TarikUL/font-awesome-fluent-emoji/master/assets/3d/mobile_phone.png",
+        "category": "object"
+    }
+]

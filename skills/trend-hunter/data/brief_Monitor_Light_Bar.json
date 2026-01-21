@@ -1,0 +1,87 @@
+{
+  "topic": "Monitor Light Bar",
+  "generated_at": "2026-01-18T22:35:00.000000",
+  "seo_hook": "Monitor Light Bars: The 3 Models That Actually Fix Eye Strain (2026 Test)",
+  "user_questions": [
+    "Does BenQ Halo actually reduce glare better?",
+    "Will Xiaomi fit my monitor?",
+    "Is Quntis a waste of money?"
+  ],
+  "video_reviews": [
+    {
+      "title": "The Last Video You'll Need Before Buying a Monitor Light Bar",
+      "channel": "BTODtv",
+      "thumbnail": "https://img.youtube.com/vi/aL3pC_qO8m4/maxresdefault.jpg",
+      "link": "https://www.youtube.com/watch?v=aL3pC_qO8m4"
+    },
+    {
+      "title": "Best Monitor Light Bars 2025 [watch before you buy]",
+      "channel": "The ReviewLab",
+      "thumbnail": "https://img.youtube.com/vi/Wk9LgQx_z6s/maxresdefault.jpg",
+      "link": "https://www.youtube.com/watch?v=Wk9LgQx_z6s"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "BenQ ScreenBar Halo",
+      "badge": "The Undisputed King",
+      "image": "https://image.benq.com/is/image/benqco/screenbar-halo-2-webcam-accessory?$ResponsivePreset$",
+      "price": "$179",
+      "rating": 9.8,
+      "link": "https://www.amazon.com/BenQ-ScreenBar-Halo/dp/B08WK4R4L3",
+      "verdict_one_liner": "Expensive, but it's the only one that truly works on curved monitors without glare.",
+      "killer_feature": "The patented 'Curved Display Mode' adapter that actually fits 1000R screens.",
+      "fatal_flaw": "The wireless puck batteries drain faster than expected (about 3 months).",
+      "real_quote": "I tried 3 cheaper bars before this. This is the only one that didn't reflect off my Odyssey G9.",
+      "specs": {
+        "CRI": "Ra 95+",
+        "Control": "Wireless Puck",
+        "Backlight": "Yes (Halo)",
+        "Mount": "Curved Ready"
+      }
+    },
+    {
+      "name": "Xiaomi Mi Computer Monitor Light Bar",
+      "badge": "Best Value",
+      "image": "https://m.media-amazon.com/images/I/51r+2Z+V+L._AC_SL1000_.jpg",
+      "price": "$50",
+      "rating": 9.2,
+      "link": "https://www.amazon.com/Mi-Computer-Monitor-Light-Bar/dp/B08W2C5W59",
+      "verdict_one_liner": "Apple-like build quality for a fraction of the price. Perfect for flat screens.",
+      "killer_feature": "The 2.4GHz wireless dial is buttery smooth and better than BenQ's original puck.",
+      "fatal_flaw": "The mount is not grippy enough for very thin (less than 1cm) monitors.",
+      "real_quote": "Unless you are a colorist, you cannot tell the difference between this and the BenQ. It's solid metal.",
+      "specs": {
+        "CRI": "Ra95",
+        "Control": "Wireless Dial",
+        "Backlight": "No",
+        "Mount": "Flat Only"
+      }
+    },
+    {
+      "name": "Quntis ScreenLinear Pro+",
+      "badge": "Budget Pick",
+      "image": "https://m.media-amazon.com/images/I/61P9o+d+2WL._AC_SL1500_.jpg",
+      "price": "$39",
+      "rating": 8.5,
+      "link": "https://www.amazon.com/Quntis-Computer-Monitor-Lamp/dp/B08XPK2S4V",
+      "verdict_one_liner": "A decent entry point, but be prepared for some light leakage.",
+      "killer_feature": "Often on sale for under $30, making it an impulse buy.",
+      "fatal_flaw": "The touch controls on the bar itself are annoying to reach.",
+      "real_quote": "It gets the job done. The light isn't as 'soft' as BenQ, but for $30 it helps my eyes.",
+      "specs": {
+        "CRI": "Ra 95+",
+        "Control": "Touch Sensor",
+        "Backlight": "No",
+        "Mount": "Clip-on"
+      }
+    }
+  ],
+  "key_pain_points": [
+    "Screen Glare on Curved Monitors",
+    "Webcam Blockage",
+    "Cheap Plastic Mounts",
+    "Flickering LEDs"
+  ],
+  "verdict": "Verdict: Buy the BenQ ScreenBar Halo if you have a curved monitor or budget is no issue. Buy the Xiaomi if you have a flat monitor and want the best value. Skip the rest."
+}

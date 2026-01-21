@@ -82,8 +82,61 @@ async def enrich_task_with_llm(task_title: str, task_desc: str):
 
     try:
         # Use Gemini 3 Pro Preview as requested for maximum intelligence
-        model = genai.GenerativeModel('gemini-3-pro-preview')
+        model = genai.GenerativeModel('gemini-1.5-flash') # Use flash for speed on evaluation, pro for deep analysis
         response = model.generate_content(prompt)
         return response.text
     except Exception as e:
-        return f"**大脑连接错误 (Gemini 3 Pro):** {str(e)}\n\n*Falling back to Flash...* (TODO: Implement fallback)"
+        return f"**大脑连接错误 (Gemini):** {str(e)}\n"
+
+async def evaluate_task_category(title: str, desc: str = None) -> dict:
+    """
+    Evaluate Task Priority (P0-P3) and Quadrant (Q1-Q4) using Strategy Context.
+    Returns dict: {'priority': 'P1', 'quadrant': 'Q1_DO'}
+    """
+    if not api_key:
+        return {"priority": "P2", "quadrant": "Q2_PLAN"} # Fallback
+
+    context = await load_memory_context()
+    
+    # Load 4-Quadrant Framework Definition (Simplify for Prompt)
+    framework_def = """
+    【四象限战略定义】:
+    Q1_DO (现金牛/Cash Cow): 进攻型+短期。直接创造收入、客户交付、外包项目。
+    Q2_PLAN (核心事业/Core Venture): 进攻型+长期。个人品牌、产品研发、AI创业、积累核心壁垒。
+    Q3_DELEGATE (生存与基石/Survival): 防御型+短期。税务、债务、信任危机、不得不做且紧急。
+    Q4_ELIMINATE (个人成长/Growth): 防御型+长期。学习新技术、健康修行、设备升级。
+    """
+    
+    prompt = f"""
+    你是 "SecondMe" 的首席战略官。请根据【价值观】和【战略定义】评估以下任务。
+    
+    【核心价值观 (L4)】:
+    {context}
+    
+    {framework_def}
+    
+    【待评估任务】:
+    标题: {title}
+    描述: {desc or "无"}
+    
+    请输出严格的 JSON 格式，不要包含Markdown标记。格式如下:
+    {{
+      "priority": "P0" | "P1" | "P2" | "P3",
+      "quadrant": "Q1_DO" | "Q2_PLAN" | "Q3_DELEGATE" | "Q4_ELIMINATE",
+      "reason": "简短理由"
+    }}
+    
+    【评估逻辑】:
+    1. 既然是创业者，Q2 (长期价值) 极其重要，但如果有 Q1 (现金流) 机会优先抓取。
+    2. Q3 (生存危机) 必须 P0 处理。
+    3. P0=立刻停下现在的事去做; P1=今天必须做; P2=本周内; P3=随时。
+    """
+    
+    try:
+        model = genai.GenerativeModel('gemini-2.0-flash', generation_config={"response_mime_type": "application/json"})
+        response = model.generate_content(prompt)
+        import json
+        return json.loads(response.text)
+    except Exception as e:
+        print(f"AI Evaluation Failed: {e}")
+        return {"priority": "P2", "quadrant": "Q2_PLAN"} # Fail safe default

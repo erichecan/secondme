@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-audrey-bg: #FFF9F0;
+  --color-audrey-primary: #FF8E3C;
+  --color-audrey-primary-dark: #E56E00;
+  --color-audrey-secondary: #4CC9F0;
+  --color-audrey-secondary-dark: #0096C7;
+  --color-audrey-accent: #FF5A5F;
+  --color-audrey-text: #2D3436;
+  --font-heading: "Fredoka", sans-serif;
+  --font-sans: "Nunito", sans-serif;
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+
+  /* Claymorphism Utilities */
+  .clay-card {
+    @apply bg-white rounded-3xl border-4 border-white;
+    box-shadow:
+      8px 8px 16px rgba(166, 171, 189, 0.3),
+      -8px -8px 16px rgba(255, 255, 255, 0.8),
+      inset 4px 4px 8px rgba(255, 255, 255, 0.5),
+      inset -4px -4px 8px rgba(209, 217, 230, 0.1);
+    transition: all 0.2s ease-in-out;
+  }
+
+  .clay-card:active {
+    transform: scale(0.98);
+    box-shadow:
+      4px 4px 8px rgba(166, 171, 189, 0.3),
+      -4px -4px 8px rgba(255, 255, 255, 0.8),
+      inset 4px 4px 8px rgba(0, 0, 0, 0.05);
+    /* Inner shadow for pressed Look */
+  }
+
+  .clay-btn-primary {
+    @apply bg-audrey-primary text-white font-bold rounded-2xl border-b-4 border-audrey-primary-dark;
+    transition: all 0.1s;
+  }
+
+  .clay-btn-primary:active {
+    @apply border-b-0 translate-y-1;
+  }
+
+  .text-shadow-sm {
+    text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.1);
+  }
+}
+
+@layer base {
+  /* Import Google Fonts */
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+  body {
+    background-color: var(--color-audrey-bg);
+    color: var(--color-audrey-text);
+    font-family: var(--font-sans);
+    /* Cute Pattern Background */
+    background-image: radial-gradient(#FF8E3C 1px, transparent 1px), radial-gradient(#4CC9F0 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    background-attachment: fixed;
+    /* Opacity for pattern */
+    /* Handled by rgba/opacity logic or overlay div usually, simpler here: */
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+}

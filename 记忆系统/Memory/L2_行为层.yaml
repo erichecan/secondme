@@ -16,6 +16,8 @@ storage:
     morning: "Deep Work (Sovereignty Slot)"
     afternoon: "Execution & Coordination"
     evening: "Review & Family Time"
+  meta_cognition:
+    - "Project Organization: 倾向于建立统一的 'projects' 目录进行收纳，而非物理隔离。在保持系统感知(Context)的前提下，追求目录结构的清晰化(Order)。"
 settlement_rules:
   - 发现稳定的思维模式 -> 沉淀为认知模式
   - 季度 review 时人工确认

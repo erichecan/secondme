@@ -1,12 +1,10 @@
 import React, { useState } from 'react';
-import { X } from 'lucide-react';
+import { X, BrainCircuit, Loader2 } from 'lucide-react';
 
 const CreateTaskModal = ({ onClose, onTaskCreated, defaultType = 'task' }) => {
     const [type, setType] = useState(defaultType); // task, idea
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
-    const [impact, setImpact] = useState('Medium');
-    const [urgency, setUrgency] = useState('Medium');
     const [loading, setLoading] = useState(false);
 
     // Cloud Brain URL (Dynamically determines if local or cloud)
@@ -20,12 +18,12 @@ const CreateTaskModal = ({ onClose, onTaskCreated, defaultType = 'task' }) => {
 
         try {
             let endpoint = `${API_BASE}/api/tasks`;
-            let body = { title, description, impact, urgency };
+            // Remove manual impact/urgency. Backend will handle logic.
+            let body = { title, description };
 
             if (type === 'idea') {
                 endpoint = `${API_BASE}/api/capture`;
                 body = { content: title, source: 'dashboard_manual', type: 'idea' };
-                // Note: Ideas use 'content' not 'title'. We map title input to content.
             }
 
             const res = await fetch(endpoint, {
@@ -49,13 +47,13 @@ const CreateTaskModal = ({ onClose, onTaskCreated, defaultType = 'task' }) => {
     };
 
     return (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-            <div className="bg-[#111] border border-[#333] rounded-xl w-full max-w-lg p-6 relative shadow-2xl shadow-yellow-500/10">
-                <button onClick={onClose} className="absolute top-4 right-4 text-gray-500 hover:text-white">
-                    <X size={20} />
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-end md:items-center justify-center p-0 md:p-4">
+            <div className="bg-[#111] border-x border-t md:border border-[#333] rounded-t-2xl md:rounded-xl w-full max-w-lg p-6 relative shadow-2xl shadow-yellow-500/10 min-h-[60vh] md:min-h-0">
+                <button onClick={onClose} className="absolute top-4 right-4 text-gray-500 hover:text-white p-2">
+                    <X size={24} />
                 </button>
 
-                <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                <h2 className="text-lg md:text-xl font-bold text-white mb-6 flex items-center gap-2">
                     <span className="text-[#FFD700]">⚡</span> New {type === 'task' ? 'Mission' : 'Idea'}
                 </h2>
 
@@ -63,78 +61,62 @@ const CreateTaskModal = ({ onClose, onTaskCreated, defaultType = 'task' }) => {
                 <div className="mb-6 flex bg-[#0a0a0a] rounded p-1 border border-[#333]">
                     <button
                         onClick={() => setType('idea')}
-                        className={`flex-1 py-1 text-xs font-bold uppercase rounded ${type === 'idea' ? 'bg-[#333] text-white' : 'text-gray-500'}`}
+                        className={`flex-1 py-2 text-[10px] md:text-xs font-bold uppercase rounded transition-all ${type === 'idea' ? 'bg-[#333] text-white' : 'text-gray-500'}`}
                     >
                         Idea
                     </button>
                     <button
                         onClick={() => setType('task')}
-                        className={`flex-1 py-1 text-xs font-bold uppercase rounded ${type === 'task' ? 'bg-[#333] text-white' : 'text-gray-500'}`}
+                        className={`flex-1 py-2 text-[10px] md:text-xs font-bold uppercase rounded transition-all ${type === 'task' ? 'bg-[#333] text-white' : 'text-gray-500'}`}
                     >
                         Mission (Task)
                     </button>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-6">
                     <div>
-                        <label className="block text-xs uppercase tracking-wider text-gray-500 mb-1">Title</label>
+                        <label className="block text-[10px] uppercase tracking-wider text-gray-500 mb-2">Title</label>
                         <input
                             type="text"
                             value={title}
+                            autoFocus
                             onChange={(e) => setTitle(e.target.value)}
-                            className="w-full bg-[#0a0a0a] border border-[#333] rounded p-2 text-white focus:border-[#FFD700] outline-none transition-colors"
-                            placeholder="What needs to be done?"
+                            className="w-full bg-[#0a0a0a] border border-[#333] rounded-lg p-3 text-base md:text-sm text-white focus:border-[#FFD700] outline-none transition-colors"
+                            placeholder={type === 'task' ? "What outcome do you want?" : "Quick thought..."}
                             required
                         />
                     </div>
 
                     <div>
-                        <label className="block text-xs uppercase tracking-wider text-gray-500 mb-1">Details</label>
+                        <label className="block text-[10px] uppercase tracking-wider text-gray-500 mb-2">Details (Optional)</label>
                         <textarea
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
-                            className="w-full bg-[#0a0a0a] border border-[#333] rounded p-2 text-white h-24 focus:border-[#FFD700] outline-none transition-colors"
-                            placeholder="Add context..."
+                            className="w-full bg-[#0a0a0a] border border-[#333] rounded-lg p-3 text-base md:text-sm text-white h-24 md:h-32 focus:border-[#FFD700] outline-none transition-colors"
+                            placeholder="Add context to help the Brain helping you..."
                         />
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4">
-                        {type === 'task' && (
-                            <>
-                                <div>
-                                    <label className="block text-xs uppercase tracking-wider text-gray-500 mb-1">Impact</label>
-                                    <select
-                                        value={impact}
-                                        onChange={(e) => setImpact(e.target.value)}
-                                        className="w-full bg-[#0a0a0a] border border-[#333] rounded p-2 text-white outline-none focus:border-[#FFD700]"
-                                    >
-                                        <option value="High">High (Revenue/Goal)</option>
-                                        <option value="Medium">Medium</option>
-                                        <option value="Low">Low</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label className="block text-xs uppercase tracking-wider text-gray-500 mb-1">Urgency</label>
-                                    <select
-                                        value={urgency}
-                                        onChange={(e) => setUrgency(e.target.value)}
-                                        className="w-full bg-[#0a0a0a] border border-[#333] rounded p-2 text-white outline-none focus:border-[#FFD700]"
-                                    >
-                                        <option value="High">High (Immediate)</option>
-                                        <option value="Medium">Medium</option>
-                                        <option value="Low">Low</option>
-                                    </select>
-                                </div>
-                            </>
-                        )}
+                    <div className="bg-[#1a1a1a] p-3 rounded-lg border border-gray-800">
+                        <p className="text-[10px] text-gray-500 flex items-start gap-2">
+                            <BrainCircuit size={14} className="text-[#FFD700] shrink-0 mt-0.5" />
+                            <span>AI Auto-Evaluation Active: Priority & Quadrant will be assigned by your Strategy Profile.</span>
+                        </p>
                     </div>
 
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full bg-[#FFD700] text-black font-bold py-3 rounded mt-4 hover:bg-[#ffed4a] transition-colors disabled:opacity-50"
+                        className="w-full bg-[#FFD700] text-black font-black py-4 rounded-xl mt-4 hover:bg-[#ffed4a] transition-all disabled:opacity-50 flex items-center justify-center gap-2 active:scale-95 shadow-lg shadow-yellow-500/20"
                     >
-                        {loading ? 'Processing...' : (type === 'idea' ? 'Capture Idea' : 'Create Mission')}
+                        {loading ? (
+                            <>
+                                <Loader2 className="animate-spin" size={18} />
+                                <span className="text-sm">Consulting Strategy Brain...</span>
+                            </>
+                        ) : (
+                            <span className="text-sm uppercase tracking-widest">{type === 'idea' ? 'Capture Idea' : 'Initiate Mission'}</span>
+                        )}
                     </button>
                 </form>
             </div>
