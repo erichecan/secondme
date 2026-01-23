@@ -64,9 +64,25 @@ class Task(Base):
     impact = Column(String, nullable=True) # High, Medium, Low
     urgency = Column(String, nullable=True) # High, Medium, Low
     energy_type = Column(String, nullable=True) # Deep, Shallow
+    small_bet_id = Column(Integer, nullable=True, index=True) # Link to SmallBet
+    parent_id = Column(Integer, nullable=True, index=True) # Parent Task ID
     
     created_at = Column(DateTime(timezone=True), server_default=func.now())
+    completed_at = Column(DateTime(timezone=True), nullable=True)
     due_date = Column(DateTime(timezone=True), nullable=True)
+
+class SmallBet(Base):
+    """
+    A 'Small Bet' is a micro-project or experiment.
+    """
+    __tablename__ = "small_bets"
+    
+    id = Column(Integer, primary_key=True, index=True)
+    title = Column(String, nullable=False)
+    description = Column(Text, nullable=True)
+    status = Column(String, default="evaluating") # evaluating, validated, building, scaling, killed
+    revenue_generated = Column(Integer, default=0)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
 
 class MemoryItem(Base):
     """

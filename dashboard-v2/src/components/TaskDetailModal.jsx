@@ -9,7 +9,13 @@ const QUADRANTS = [
     { value: 'Q4_ELIMINATE', label: 'Q4: 个人成长 (Growth)' }
 ];
 
-const TaskDetailModal = ({ task, onClose, onUpdate, onStartFlow }) => {
+const TaskDetailModal = ({ task, onClose, onUpdate, onStartFlow, allTasks = [], smallBets = [] }) => {
+    const project = smallBets.find(b => b.id === task.small_bet_id);
+    const subtasks = allTasks.filter(t => t.parent_id === task.id);
+    const completedSubtasks = subtasks.filter(t => t.status === 'done');
+
+    // Find parent if this is a sub-task
+    const parent = task.parent_id ? allTasks.find(t => t.id === task.parent_id) : null;
     const [enriching, setEnriching] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
     const [editContent, setEditContent] = useState('');
@@ -168,6 +174,18 @@ const TaskDetailModal = ({ task, onClose, onUpdate, onStartFlow }) => {
                     {/* Header */}
                     <div className="p-6 border-b border-[#222] flex justify-between items-start">
                         <div>
+                            {project && (
+                                <div className="flex items-center gap-2 mb-2">
+                                    <span className="text-[10px] bg-yellow-500 text-black px-1.5 py-0.5 rounded font-black uppercase tracking-tighter">
+                                        Project: {project.title}
+                                    </span>
+                                </div>
+                            )}
+                            {parent && (
+                                <div className="text-[10px] text-gray-500 uppercase tracking-widest mb-1">
+                                    Part of: {parent.title}
+                                </div>
+                            )}
                             <div className="flex items-center gap-3 mb-2">
                                 <h2 className="text-2xl font-bold text-white">{task.title || (isIdea ? 'Idea' : 'Task')}</h2>
                                 <button
@@ -187,12 +205,12 @@ const TaskDetailModal = ({ task, onClose, onUpdate, onStartFlow }) => {
                                         <div className="flex items-center gap-1 text-xs text-gray-400 bg-[#222] px-2 py-1 rounded">
                                             <Target size={12} /> {getQuadrantName(task.quadrant) || 'Q?'}
                                         </div>
+                                        {task.energy_type && (
+                                            <div className="flex items-center gap-1 text-xs text-yellow-500/80 bg-yellow-500/10 px-2 py-1 rounded border border-yellow-500/20">
+                                                <Zap size={12} /> {task.energy_type}
+                                            </div>
+                                        )}
                                     </>
-                                )}
-                                {isIdea && (
-                                    <div className="flex items-center gap-1 text-xs text-blue-400 bg-blue-900/20 px-2 py-1 rounded border border-blue-900/50">
-                                        <Zap size={12} /> Idea
-                                    </div>
                                 )}
                             </div>
                         </div>
@@ -259,10 +277,45 @@ const TaskDetailModal = ({ task, onClose, onUpdate, onStartFlow }) => {
                                 </div>
                             </div>
                         ) : (
-                            <div
-                                className="prose prose-invert prose-sm max-w-none text-gray-300 whitespace-pre-wrap"
-                                dangerouslySetInnerHTML={{ __html: task.description || task.desc || task.content || "No detailed description." }}
-                            />
+                            <div className="space-y-6">
+                                <div
+                                    className="prose prose-invert prose-sm max-w-none text-gray-300 whitespace-pre-wrap"
+                                    dangerouslySetInnerHTML={{ __html: task.description || task.desc || task.content || "No detailed description." }}
+                                />
+
+                                {subtasks.length > 0 && (
+                                    <div className="mt-8 pt-6 border-t border-[#222]">
+                                        <div className="flex justify-between items-center mb-4">
+                                            <h4 className="text-[10px] uppercase font-bold text-gray-500 tracking-[0.2em]">Decomposed Missions</h4>
+                                            <span className="text-[10px] text-gray-500 font-mono">{completedSubtasks.length}/{subtasks.length} Done</span>
+                                        </div>
+                                        <div className="w-full h-1 bg-[#222] rounded-full overflow-hidden mb-4">
+                                            <div
+                                                className="h-full bg-[#FFD700] transition-all duration-500"
+                                                style={{ width: `${(completedSubtasks.length / subtasks.length) * 100}%` }}
+                                            ></div>
+                                        </div>
+                                        <div className="space-y-2">
+                                            {subtasks.map(st => (
+                                                <div
+                                                    key={st.id}
+                                                    className={`p-3 rounded-lg border flex items-center justify-between transition-colors ${st.status === 'done' ? 'bg-green-900/10 border-green-900/20' : 'bg-[#1a1a1a] border-[#333] hover:border-[#444]'}`}
+                                                >
+                                                    <div className="flex items-center gap-3">
+                                                        <div className={`w-2 h-2 rounded-full ${st.status === 'done' ? 'bg-green-500' : 'bg-gray-700'}`}></div>
+                                                        <span className={`text-xs ${st.status === 'done' ? 'text-gray-500 line-through' : 'text-gray-300'}`}>{st.title}</span>
+                                                    </div>
+                                                    {st.energy_type && (
+                                                        <span className="text-[9px] uppercase font-bold text-gray-600 border border-gray-800 px-1.5 py-0.5 rounded">
+                                                            {st.energy_type}
+                                                        </span>
+                                                    )}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
                         )}
                     </div>
 

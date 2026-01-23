@@ -9,6 +9,9 @@ import os
 import yaml
 import importlib.util
 from datetime import datetime
+from fastapi.responses import JSONResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi import Request
 
 # Setup logging
 logging.basicConfig(level=logging.INFO)
@@ -31,6 +34,28 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    """
+    Ensure CORS headers are present even on 500 Internal Server Errors.
+    Otherwise, the browser masks the true error with a 'CORS Policy' block.
+    """
+    logger.error(f"Global exception: {exc}", exc_info=True)
+    
+    origin = request.headers.get("origin")
+    content = {"status": "error", "message": "Internal Server Error", "detail": str(exc)}
+    
+    response = JSONResponse(status_code=500, content=content)
+    
+    # Manually attach CORS headers if origin is allowed
+    if origin in origins:
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Access-Control-Allow-Credentials"] = "true"
+        response.headers["Access-Control-Allow-Methods"] = "*"
+        response.headers["Access-Control-Allow-Headers"] = "*"
+        
+    return response
 
 # Scheduler
 scheduler = BackgroundScheduler()
@@ -114,8 +139,13 @@ async def migrate_schema_manual():
             await session.execute(text("ALTER TABLE inbox_items ADD COLUMN IF NOT EXISTS status VARCHAR DEFAULT 'unread'"))
             # Add summary column
             await session.execute(text("ALTER TABLE inbox_items ADD COLUMN IF NOT EXISTS summary TEXT"))
+            # Add energy_type to tasks
+            await session.execute(text("ALTER TABLE tasks ADD COLUMN IF NOT EXISTS energy_type VARCHAR"))
+            # Add due_date to tasks (just in case)
+            await session.execute(text("ALTER TABLE tasks ADD COLUMN IF NOT EXISTS due_date TIMESTAMP WITH TIME ZONE"))
+            
             await session.commit()
-            return {"status": "migrated", "message": "Added status and summary columns"}
+            return {"status": "migrated", "message": "Schema updated successfully."}
         except Exception as e:
             return {"status": "error", "message": str(e)}
 
@@ -141,10 +171,13 @@ from server.database import init_db, get_db, InboxItem, Task, AsyncSessionLocal,
 class TaskCreate(BaseModel):
     title: str
     description: Optional[str] = None
-    priority: Optional[str] = None
-    quadrant: Optional[str] = None
     impact: Optional[str] = None
     urgency: Optional[str] = None
+    energy_type: Optional[str] = None
+    due_date: Optional[datetime] = None
+    small_bet_id: Optional[int] = None
+    parent_id: Optional[int] = None
+    auto_decompose: Optional[bool] = False
 
 class TaskResponse(BaseModel):
     id: int
@@ -153,10 +186,36 @@ class TaskResponse(BaseModel):
     status: str
     priority: str
     quadrant: str
-    created_at: str
+    energy_type: Optional[str]
+    due_date: Optional[datetime]
+    small_bet_id: Optional[int]
+    parent_id: Optional[int]
+    created_at: datetime
+    completed_at: Optional[datetime]
 
     class Config:
         orm_mode = True
+
+class SmallBetCreate(BaseModel):
+    title: str
+    description: Optional[str] = None
+
+class SmallBetResponse(BaseModel):
+    id: int
+    title: str
+    description: Optional[str] = None
+    status: str
+    revenue_generated: int
+    created_at: datetime
+
+    class Config:
+        orm_mode = True
+
+class SmallBetUpdate(BaseModel):
+    status: Optional[str] = None
+    revenue_generated: Optional[int] = None
+    title: Optional[str] = None
+    description: Optional[str] = None
 
 @app.post("/api/tasks")
 async def create_task(task_in: TaskCreate):
@@ -168,10 +227,12 @@ async def create_task(task_in: TaskCreate):
         db_task = Task(
             title=task_in.title,
             description=task_in.description,
-            priority=task_in.priority,
-            quadrant=task_in.quadrant,
             impact=task_in.impact,
             urgency=task_in.urgency,
+            energy_type=task_in.energy_type,
+            due_date=task_in.due_date,
+            small_bet_id=task_in.small_bet_id,
+            parent_id=task_in.parent_id,
             status="pending"
         )
         
@@ -188,8 +249,79 @@ async def create_task(task_in: TaskCreate):
                 "id": db_task.id,
                 "title": db_task.title,
                 "priority": db_task.priority,
-                "quadrant": db_task.quadrant
+                "quadrant": db_task.quadrant,
+                "energy_type": db_task.energy_type,
+                "small_bet_id": db_task.small_bet_id,
+                "parent_id": db_task.parent_id
             }
+        }
+
+from server.brain_service import decompose_task_into_bets_and_missions, evaluate_task_category
+
+@app.post("/api/tasks/smart-create")
+async def smart_create_task(task_in: TaskCreate):
+    """
+    Intelligently decides if input is a Small Bet or Mission, 
+    decomposes if necessary, and saves all items with hierarchy.
+    """
+    from server.database import SmallBet
+    
+    analysis = await decompose_task_into_bets_and_missions(task_in.title)
+    
+    async with AsyncSessionLocal() as session:
+        created_bet_id = None
+        parent_task_id = None
+        
+        # 1. Handle Small Bet Creation
+        if analysis["type"] == "small_bet" and analysis["bet"]:
+            db_bet = SmallBet(
+                title=analysis["bet"]["title"],
+                description=analysis["bet"]["description"]
+            )
+            session.add(db_bet)
+            await session.commit()
+            await session.refresh(db_bet)
+            created_bet_id = db_bet.id
+            
+        # 2. Create the Parent Task (The original comprehensive idea)
+        # Even if it becomes a Small Bet, we keep a "Master Task" for the dashboard
+        parent_task = Task(
+            title=task_in.title,
+            description=f"Automated decomposition of: {task_in.title}",
+            small_bet_id=created_bet_id or task_in.small_bet_id,
+            status="pending"
+        )
+        import server.todo_engine
+        parent_task = await server.todo_engine.TodoEngine.evaluate_task(parent_task)
+        session.add(parent_task)
+        await session.commit()
+        await session.refresh(parent_task)
+        parent_task_id = parent_task.id
+
+        # 3. Handle Missions (Sub-tasks)
+        processed_missions = []
+        for m in analysis["missions"]:
+            db_task = Task(
+                title=m["title"],
+                description=m.get("description", ""),
+                energy_type=m.get("energy_type", "Shallow"),
+                small_bet_id=created_bet_id or task_in.small_bet_id,
+                parent_id=parent_task_id,
+                status="pending"
+            )
+            # Evaluate P/Q for each sub-task
+            db_task = await server.todo_engine.TodoEngine.evaluate_task(db_task)
+            session.add(db_task)
+            processed_missions.append(db_task)
+            
+        await session.commit()
+        
+        return {
+            "status": "success",
+            "type": analysis["type"],
+            "bet_id": created_bet_id,
+            "parent_task_id": parent_task_id,
+            "mission_count": len(processed_missions)
         }
 
 from server.brain_service import enrich_task_with_llm
@@ -199,6 +331,11 @@ class TaskUpdate(BaseModel):
     priority: Optional[str] = None
     quadrant: Optional[str] = None
     description: Optional[str] = None
+    energy_type: Optional[str] = None
+    small_bet_id: Optional[int] = None
+    parent_id: Optional[int] = None
+    due_date: Optional[datetime] = None
+    completed_at: Optional[datetime] = None
 
 @app.patch("/api/tasks/{task_id}/status")
 async def update_task_status(task_id: int, task_update: TaskUpdate):
@@ -208,14 +345,13 @@ async def update_task_status(task_id: int, task_update: TaskUpdate):
         if not task:
             raise HTTPException(status_code=404, detail="Task not found")
         
-        if task_update.status:
-            task.status = task_update.status
-        if task_update.priority:
-            task.priority = task_update.priority
-        if task_update.quadrant:
-            task.quadrant = task_update.quadrant
-        if task_update.description:
-            task.description = task_update.description
+        # Update only fields that were explicitly sent in the request
+        update_data = task_update.dict(exclude_unset=True)
+        
+        for key, value in update_data.items():
+            if key == 'status' and value == 'done':
+                task.completed_at = datetime.now()
+            setattr(task, key, value)
             
         await session.commit()
         await session.refresh(task)
@@ -321,10 +457,58 @@ async def get_tasks(status: Optional[str] = None):
                 "desc": t.description,
                 "priority": t.priority,
                 "quadrant": t.quadrant,
-                "status": t.status
+                "status": t.status,
+                "energy_type": t.energy_type,
+                "small_bet_id": t.small_bet_id,
+                "parent_id": t.parent_id,
+                "created_at": t.created_at.isoformat(),
+                "completed_at": t.completed_at.isoformat() if t.completed_at else None,
+                "due_date": t.due_date.isoformat() if t.due_date else None
             }
             for t in tasks
         ]}
+
+@app.get("/api/small-bets")
+async def get_small_bets():
+    async with AsyncSessionLocal() as session:
+        result = await session.execute(select(SmallBet).order_by(SmallBet.created_at.desc()))
+        bets = result.scalars().all()
+        # Fallback if no bets exist
+        return {"small_bets": bets}
+
+@app.post("/api/small-bets")
+async def create_small_bet(bet_in: SmallBetCreate):
+    async with AsyncSessionLocal() as session:
+        db_bet = SmallBet(
+            title=bet_in.title,
+            description=bet_in.description,
+            status="evaluating"
+        )
+        session.add(db_bet)
+        await session.commit()
+        await session.refresh(db_bet)
+        return {"status": "success", "small_bet": db_bet}
+
+@app.patch("/api/small-bets/{bet_id}")
+async def update_small_bet(bet_id: int, bet_update: SmallBetUpdate):
+    async with AsyncSessionLocal() as session:
+        result = await session.execute(select(SmallBet).where(SmallBet.id == bet_id))
+        bet = result.scalars().first()
+        if not bet:
+            raise HTTPException(status_code=404, detail="Small Bet not found")
+        
+        if bet_update.status:
+            bet.status = bet_update.status
+        if bet_update.revenue_generated is not None:
+            bet.revenue_generated = bet_update.revenue_generated
+        if bet_update.title:
+            bet.title = bet_update.title
+        if bet_update.description:
+            bet.description = bet_update.description
+            
+        await session.commit()
+        await session.refresh(bet)
+        return {"status": "success", "small_bet": bet}
 
 @app.get("/api/inbox/{type}")
 async def get_inbox_items(type: str):
@@ -452,6 +636,26 @@ async def log_work_session(session_in: SessionCreate):
         await session.commit()
         return {"status": "logged", "id": new_session.id}
 
+
+# --- Static File Serving (SPA Support) ---
+# Check if static directory exists (it will be created by Docker build)
+STATIC_DIR = "static"
+if os.path.exists(STATIC_DIR):
+    app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+    @app.get("/{full_path:path}")
+    async def serve_spa(request: Request, full_path: str):
+        # API requests should not be caught by this
+        if full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="API route not found")
+        
+        # If file exists in static, serve it (e.g. logo, assets)
+        file_path = os.path.join(STATIC_DIR, full_path)
+        if os.path.isfile(file_path):
+            return FileResponse(file_path)
+            
+        # Default to index.html for SPA routing
+        return FileResponse(os.path.join(STATIC_DIR, "index.html"))
 
 if __name__ == "__main__":
     uvicorn.run("server.main:app", host="0.0.0.0", port=8000, reload=True)

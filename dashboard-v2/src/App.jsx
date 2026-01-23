@@ -7,7 +7,8 @@ import CreateTaskModal from './components/CreateTaskModal';
 import TaskDetailModal from './components/TaskDetailModal';
 import FlowSession from './components/FlowSession';
 import KnowledgeView from './components/KnowledgeView';
-import { Loader2, Plus, LayoutGrid, List, Kanban } from 'lucide-react';
+import SmallBetsView from './components/SmallBetsView';
+import { Loader2, Plus, LayoutGrid, List, Kanban, Target } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const App = () => {
@@ -16,8 +17,10 @@ const App = () => {
   useEffect(() => {
     localStorage.setItem('secondme_active_tab', activeTab);
   }, [activeTab]);
+
   const [viewMode, setViewMode] = useState('grid'); // grid, list, kanban
   const [items, setItems] = useState([]);
+  const [smallBets, setSmallBets] = useState([]);
   const [loading, setLoading] = useState(false);
 
   // Cloud Brain URL
@@ -31,40 +34,31 @@ const App = () => {
   const [flowTask, setFlowTask] = useState(null);
 
   const fetchItems = async () => {
-    // If activeTab is 'knowledge', we don't need to fetch standard items here, 
-    // KnowledgeView handles its own fetching. But let's keeping consistent pattern if possible.
-    // Actually, KnowledgeView self-fetches. So we can skip fetching if tab is knowledge.
-    if (activeTab === 'knowledge' || activeTab === 'flow') {
+    if (activeTab === 'knowledge' || activeTab === 'flow' || activeTab === 'small-bets') {
       setItems([]);
       return;
     }
 
     setLoading(true);
     try {
+      // 1. Fetch Small Bets for mapping
+      const bRes = await fetch(`${API_BASE}/api/small-bets`);
+      const bData = await bRes.json();
+      setSmallBets(bData.small_bets || []);
+
+      // 2. Fetch Tasks/Ideas
       let endpoint = '';
       if (activeTab === 'tasks') {
-        // For Kanban, we want to see 'Done' tasks too.
-        if (viewMode === 'kanban') {
-          endpoint = `${API_BASE}/api/tasks?status=all`;
-        } else {
-          endpoint = `${API_BASE}/api/tasks`; // Default: pending + in_progress
-        }
+        endpoint = viewMode === 'kanban' ? `${API_BASE}/api/tasks?status=all` : `${API_BASE}/api/tasks`;
       } else if (activeTab === 'snoozed') {
         endpoint = `${API_BASE}/api/tasks?status=snoozed`;
       } else {
-        // Legacy fallback for ideas
         endpoint = `${API_BASE}/api/inbox/idea`;
       }
 
       const res = await fetch(endpoint);
       const data = await res.json();
-
-      // Normalize data structure
-      let fetchedItems = [];
-      if (data.tasks) fetchedItems = data.tasks;
-      else if (data.items) fetchedItems = data.items;
-
-      setItems(fetchedItems || []);
+      setItems(data.tasks || data.items || []);
     } catch (err) {
       console.error(err);
       setItems([]);
@@ -76,6 +70,21 @@ const App = () => {
   useEffect(() => {
     fetchItems();
   }, [activeTab, viewMode]);
+
+  const handleTaskReparent = async (taskId, newParentId) => {
+    try {
+      const res = await fetch(`${API_BASE}/api/tasks/${taskId}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ parent_id: newParentId })
+      });
+      if (res.ok) {
+        fetchItems();
+      }
+    } catch (err) {
+      console.error("Failed to reparent task:", err);
+    }
+  };
 
   return (
     <div className="flex flex-col md:flex-row h-screen w-full bg-black overflow-hidden relative font-mono">
@@ -94,7 +103,6 @@ const App = () => {
           </div>
 
           <div className="flex items-center gap-2 md:gap-4">
-            {/* View Switcher */}
             {activeTab === 'tasks' && (
               <div className="hidden sm:flex bg-[#111] rounded-lg p-1 border border-[#333] mr-2">
                 <button
@@ -121,7 +129,6 @@ const App = () => {
               </div>
             )}
 
-            {/* Only show Create button for Tasks for now, valid for Ideas later too */}
             {(activeTab === 'tasks' || activeTab === 'ideas' || activeTab === 'snoozed') && (
               <button
                 onClick={() => setShowCreateModal(true)}
@@ -138,6 +145,48 @@ const App = () => {
           </div>
         </header>
 
+        {/* Energy Strategy Insight */}
+        <div className="px-4 md:px-8 pt-4">
+          {(() => {
+            const hour = new Date().getHours();
+            const isMorning = hour >= 6 && hour < 10;
+            const isLateNight = hour >= 22 || hour < 2;
+
+            const deepTasks = items.filter(t => t.energy_type === 'Deep' && t.status !== 'done');
+            const shallowTasks = items.filter(t => t.energy_type === 'Shallow' && t.status !== 'done');
+
+            if (isMorning) {
+              return (
+                <div className="bg-yellow-500/10 border border-yellow-500/20 p-4 rounded-xl flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="bg-yellow-500 text-black p-2 rounded-lg animate-pulse">⚡</div>
+                    <div>
+                      <h3 className="text-yellow-500 font-bold text-sm uppercase tracking-wider">Monk Mode Active (Prime Time)</h3>
+                      <p className="text-gray-400 text-xs mt-0.5">Focus on your {deepTasks.length} Deep Work missions. Sovereignty over morning hours is non-negotiable.</p>
+                    </div>
+                  </div>
+                  {deepTasks.length > 0 && (
+                    <button onClick={() => setSelectedTask(deepTasks[0])} className="hidden sm:block text-[10px] bg-yellow-500 text-black px-3 py-1.5 rounded font-black uppercase tracking-tighter">Enter Flow</button>
+                  )}
+                </div>
+              );
+            } else if (isLateNight) {
+              return (
+                <div className="bg-blue-500/10 border border-blue-500/20 p-4 rounded-xl flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="bg-blue-500 text-white p-2 rounded-lg">🌙</div>
+                    <div>
+                      <h3 className="text-blue-400 font-bold text-sm uppercase tracking-wider">Evening Reflection / Shallow Operations</h3>
+                      <p className="text-gray-400 text-xs mt-0.5">Energy is low. Batch your {shallowTasks.length} admin tasks or reflect on today's Small Bets.</p>
+                    </div>
+                  </div>
+                </div>
+              );
+            }
+            return null;
+          })()}
+        </div>
+
         <div className="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
           {loading ? (
             <div className="flex flex-col justify-center items-center h-64 text-[#FFD700]">
@@ -146,54 +195,136 @@ const App = () => {
             </div>
           ) : (
             <>
-              {/* Placeholders for Future Modules */}
               {activeTab === 'flow' && (
                 <div className="text-center py-20">
-                  {/* Flow Tab Landing - Could show history or active flow button */}
                   <h3 className="text-2xl text-gray-500 font-light mb-2">Deep Work Engine</h3>
                   <p className="text-gray-600 mb-6">Select a task from "Tasks" to enter Flow Mode.</p>
                   <button onClick={() => setActiveTab('tasks')} className="text-[#FFD700] underline">Go to Tasks</button>
                 </div>
               )}
 
+              {activeTab === 'small-bets' && (
+                <SmallBetsView API_BASE={API_BASE} tasks={items} />
+              )}
+
               {activeTab === 'knowledge' && (
                 <KnowledgeView />
               )}
 
-              {/* Views */}
               {(activeTab === 'tasks' || activeTab === 'snoozed') && (
                 <>
-                  {viewMode === 'grid' && (
-                    <AnimatePresence>
-                      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {items.map((item, idx) => (
-                          <TaskCard
-                            key={item.id || idx}
-                            item={item}
-                            onClick={(task) => setSelectedTask(task)}
-                          />
-                        ))}
-                      </motion.div>
-                    </AnimatePresence>
-                  )}
-                  {viewMode === 'list' && (
-                    <TaskListView items={items} onSelectTask={setSelectedTask} />
-                  )}
-                  {viewMode === 'kanban' && (
-                    <div className="h-full">
-                      <TaskKanbanView items={items} onSelectTask={setSelectedTask} />
+                  {/* Nested Missions Hierarchy */}
+                  <div className="space-y-8">
+                    {/* Top Level Drop Zone */}
+                    <div
+                      onDragOver={(e) => {
+                        e.preventDefault();
+                        e.currentTarget.style.background = 'rgba(255, 215, 0, 0.05)';
+                      }}
+                      onDragLeave={(e) => {
+                        e.currentTarget.style.background = 'transparent';
+                      }}
+                      onDrop={(e) => {
+                        e.preventDefault();
+                        e.currentTarget.style.background = 'transparent';
+                        const draggedId = e.dataTransfer.getData('taskId');
+                        if (draggedId) {
+                          handleTaskReparent(draggedId, null);
+                        }
+                      }}
+                      className="border-2 border-dashed border-[#222] rounded-xl p-4 text-center group hover:border-[#FFD700]/30 transition-all mb-4"
+                    >
+                      <p className="text-[10px] uppercase tracking-widest text-[#444] group-hover:text-[#FFD700]/50">Drop here to move to top-level</p>
                     </div>
-                  )}
+
+                    {items.filter(i => !i.parent_id && i.status !== 'done').map((parent, idx) => {
+                      const children = items.filter(child => String(child.parent_id) === String(parent.id) && child.status !== 'done');
+
+                      return (
+                        <div key={parent.id || idx} className="space-y-4">
+                          {/* Parent Card */}
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <TaskCard
+                              item={parent}
+                              allTasks={items}
+                              smallBets={smallBets}
+                              onReparent={handleTaskReparent}
+                              onClick={(task) => setSelectedTask(task)}
+                            />
+                          </div>
+
+                          {/* Children Container */}
+                          {children.length > 0 && (
+                            <div className="pl-6 md:pl-10 space-y-4 border-l border-[#222] ml-4 md:ml-6 py-2">
+                              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                {children.map((child, cIdx) => (
+                                  <TaskCard
+                                    key={child.id || cIdx}
+                                    item={child}
+                                    allTasks={items}
+                                    smallBets={smallBets}
+                                    isSubtask={true}
+                                    onReparent={handleTaskReparent}
+                                    onClick={(task) => setSelectedTask(task)}
+                                  />
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Completed Today Section */}
+                  {items.filter(i => {
+                    if (i.status !== 'done') return false;
+                    if (!i.completed_at) return false;
+                    const compDate = new Date(i.completed_at);
+                    const now = new Date();
+                    const isSameDay = compDate.toDateString() === now.toDateString();
+                    const isLast24h = (now - compDate) < 24 * 60 * 60 * 1000;
+                    return isSameDay || isLast24h;
+                  }).length > 0 && (
+                      <div className="mt-12 mb-20">
+                        <h4 className="text-[10px] uppercase tracking-[0.2em] text-green-500/50 mb-4 flex items-center gap-2">
+                          <span className="w-8 h-[1px] bg-green-500/20"></span> Completed Today
+                        </h4>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 opacity-60">
+                          {items
+                            .filter(i => {
+                              if (i.status !== 'done') return false;
+                              if (!i.completed_at) return false;
+                              const compDate = new Date(i.completed_at);
+                              const now = new Date();
+                              const isSameDay = compDate.toDateString() === now.toDateString();
+                              const isLast24h = (now - compDate) < 24 * 60 * 60 * 1000;
+                              return isSameDay || isLast24h;
+                            })
+                            .map((item, idx) => (
+                              <TaskCard
+                                key={item.id || idx}
+                                item={item}
+                                smallBets={smallBets}
+                                allTasks={items}
+                                onClick={(task) => setSelectedTask(task)}
+                              />
+                            ))}
+                        </div>
+                      </div>
+                    )}
                 </>
               )}
 
-              {/* Ideas */}
+              {/* Ideas Tab */}
               {activeTab === 'ideas' && (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {items.map((item, idx) => (
                     <TaskCard
                       key={item.id || idx}
                       item={item}
+                      smallBets={smallBets}
+                      allTasks={items}
                       onClick={(task) => setSelectedTask(task)}
                     />
                   ))}
@@ -204,7 +335,7 @@ const App = () => {
         </div>
       </main>
 
-      {/* Modals */}
+      {/* Modals placed outside main for better layering */}
       {showCreateModal && (
         <CreateTaskModal
           onClose={() => setShowCreateModal(false)}
@@ -216,13 +347,14 @@ const App = () => {
       {selectedTask && (
         <TaskDetailModal
           task={selectedTask}
+          allTasks={items}
+          smallBets={smallBets}
           onClose={() => setSelectedTask(null)}
           onUpdate={fetchItems}
           onStartFlow={(task) => setFlowTask(task)}
         />
       )}
 
-      {/* Flow Session Overlay */}
       {flowTask && (
         <FlowSession
           task={flowTask}
@@ -230,7 +362,6 @@ const App = () => {
           API_BASE={API_BASE}
         />
       )}
-
     </div>
   );
 };

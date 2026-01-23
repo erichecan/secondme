@@ -105,6 +105,10 @@ async def evaluate_task_category(title: str, desc: str = None) -> dict:
     Q2_PLAN (核心事业/Core Venture): 进攻型+长期。个人品牌、产品研发、AI创业、积累核心壁垒。
     Q3_DELEGATE (生存与基石/Survival): 防御型+短期。税务、债务、信任危机、不得不做且紧急。
     Q4_ELIMINATE (个人成长/Growth): 防御型+长期。学习新技术、健康修行、设备升级。
+
+    【能量类型定义】:
+    Deep: 需要高认知负荷，专注且无打扰，如：策略设计、核心代码、复杂深度学习。建议在清晨 (7:00-9:00) 或用户高能时段完成。
+    Shallow: 认知负担轻，碎片化或事务性，如：回复邮件、简单数据录入、整理文件。建议在低能时段或碎片化时间完成。
     """
     
     prompt = f"""
@@ -123,6 +127,7 @@ async def evaluate_task_category(title: str, desc: str = None) -> dict:
     {{
       "priority": "P0" | "P1" | "P2" | "P3",
       "quadrant": "Q1_DO" | "Q2_PLAN" | "Q3_DELEGATE" | "Q4_ELIMINATE",
+      "energy_type": "Deep" | "Shallow",
       "reason": "简短理由"
     }}
     
@@ -140,3 +145,52 @@ async def evaluate_task_category(title: str, desc: str = None) -> dict:
     except Exception as e:
         print(f"AI Evaluation Failed: {e}")
         return {"priority": "P2", "quadrant": "Q2_PLAN"} # Fail safe default
+
+async def decompose_task_into_bets_and_missions(raw_input: str) -> dict:
+    """
+    Takes a raw input and decides if it's a Small Bet (Big idea) or a Mission.
+    If it's big, decomposes it into 3-5 actionable sub-tasks.
+    Returns: {
+        "type": "small_bet" | "mission",
+        "bet": { "title": str, "description": str } | None,
+        "missions": [ { "title": str, "description": str, "energy_type": "Deep" | "Shallow" } ]
+    }
+    """
+    if not api_key:
+        return {"type": "mission", "missions": [{"title": raw_input, "energy_type": "Shallow"}]}
+
+    context = await load_memory_context()
+
+    prompt = f"""
+    你是 "SecondMe" 的首席架构师。用户的输入可能是一个宏大的想法（Small Bet）或者一个具体的任务（Mission）。
+    你的目标是将输入转化为“可执行的小步骤”，确保用户“每天都有产出”。
+
+    【原则】：
+    1. 如果输入涉及多个步骤、需要验证假设、或者是一个新项目，将其定义为 "Small Bet"。
+    2. 如果是 Small Bet，请将其拆解为 3-5 个具体的 "Missions" (必须是今天或明天就能完成的闭环动作)。
+    3. 每个 Mission 必须标注能耗类型: Deep (深度专注) 或 Shallow (事务性)。
+
+    【用户核心记忆 (L4)】:
+    {context}
+
+    【用户原始输入】:
+    {raw_input}
+
+    请输出严格的 JSON 格式:
+    {{
+      "type": "small_bet" | "mission",
+      "bet": {{ "title": "项目名称", "description": "核心假设与验证目标" }} | null,
+      "missions": [
+        {{ "title": "具体动作标题", "description": "补充细节", "energy_type": "Deep" | "Shallow" }}
+      ]
+    }}
+    """
+
+    try:
+        model = genai.GenerativeModel('gemini-2.0-flash', generation_config={"response_mime_type": "application/json"})
+        response = model.generate_content(prompt)
+        import json
+        return json.loads(response.text)
+    except Exception as e:
+        print(f"Decomposition Failed: {e}")
+        return {"type": "mission", "missions": [{"title": raw_input, "energy_type": "Shallow"}]}

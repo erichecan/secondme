@@ -21,6 +21,8 @@ class TodoEngine:
                     task.priority = result.get("priority", "P2")
                 if not task.quadrant:
                     task.quadrant = result.get("quadrant", "Q2_PLAN")
+                if not task.energy_type:
+                    task.energy_type = result.get("energy_type", "Shallow")
                     
                 # Store reason? Maybe in description or log. For now, just apply.
                 # Only if description is empty, maybe prepend reason? No, keep it clean.
