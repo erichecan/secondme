@@ -3,57 +3,27 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Search, Book, Terminal, Edit2, RotateCw, Check, X, AlertCircle } from 'lucide-react';
 
-const API_BASE = window.location.hostname === 'localhost'
-    ? 'http://localhost:8000'
-    : 'https://secondme-brain-547318332290.us-central1.run.app';
+import skillsDataFile from '../data/skills.json';
 
 const SkillsViewer = () => {
-    const [skillsData, setSkillsData] = useState([]);
+    const [skillsData, setSkillsData] = useState(skillsDataFile || []);
     const [selectedSkillId, setSelectedSkillId] = useState(null);
     const [searchTerm, setSearchTerm] = useState('');
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-    const [regenerating, setRegenerating] = useState(false);
+    const [loading, setLoading] = useState(false);
 
-    // Editing State
+    // Editing State (Alias saving still requires backend, so we keep the edit state but disable writes for now or leave as is if backend logic is missing)
     const [editingSkillId, setEditingSkillId] = useState(null);
     const [editAliasValue, setEditAliasValue] = useState("");
 
-    const fetchSkills = async () => {
-        setLoading(true);
-        try {
-            const res = await fetch(`${API_BASE}/api/skills`);
-            const data = await res.json();
-            setSkillsData(data.skills || []);
-            if (!selectedSkillId && data.skills && data.skills.length > 0) {
-                setSelectedSkillId(data.skills[0].id);
-            }
-        } catch (err) {
-            console.error("Failed to fetch skills:", err);
-            setError("Failed to load skills.");
-        } finally {
-            setLoading(false);
-        }
-    };
-
+    // Initialize selection
     useEffect(() => {
-        fetchSkills();
-    }, []);
-
-    const handleRegenerate = async () => {
-        setRegenerating(true);
-        try {
-            const res = await fetch(`${API_BASE}/api/skills/refresh`, { method: 'POST' });
-            if (res.ok) {
-                await fetchSkills();
-            }
-        } catch (err) {
-            console.error("Regeneration failed:", err);
-            alert("Failed to regenerate skills.");
-        } finally {
-            setRegenerating(false);
+        if (!selectedSkillId && skillsData.length > 0) {
+            setSelectedSkillId(skillsData[0].id);
         }
-    };
+    }, [skillsData]);
+
+    // Legacy refresh handlers removed as we are using static data
+
 
     const startEditing = (skill) => {
         setEditingSkillId(skill.id);
@@ -147,8 +117,8 @@ const SkillsViewer = () => {
                         <div
                             key={skill.id}
                             className={`w-full text-left rounded-lg text-sm transition-all duration-200 group relative border ${selectedSkillId === skill.id
-                                    ? 'bg-indigo-50 border-indigo-200 shadow-sm'
-                                    : 'bg-white border-transparent hover:bg-gray-50 hover:border-gray-100'
+                                ? 'bg-indigo-50 border-indigo-200 shadow-sm'
+                                : 'bg-white border-transparent hover:bg-gray-50 hover:border-gray-100'
                                 }`}
                         >
                             {/* Card Content */}
