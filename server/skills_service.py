@@ -3,8 +3,14 @@ import glob
 import yaml
 import re
 
-SKILLS_DIR = os.path.expanduser("~/.agent/skills")
-WORKFLOWS_DIR = os.path.expanduser("~/.agent/workflows")
+
+# Support for Docker environment where paths might differ
+if os.getenv("DOCKER_ENV") == "true":
+    SKILLS_DIR = "/app/skills"
+    WORKFLOWS_DIR = "/app/workflows"
+else:
+    SKILLS_DIR = os.getenv("SKILLS_DIR", os.path.expanduser("~/.agent/skills"))
+    WORKFLOWS_DIR = os.getenv("WORKFLOWS_DIR", os.path.expanduser("~/.agent/workflows"))
 
 # Default mapping for auto-generation (same as script)
 DEFAULT_ALIASES = {
