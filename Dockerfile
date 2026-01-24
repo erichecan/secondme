@@ -8,9 +8,10 @@ COPY dashboard-v2/ ./
 RUN npm run build
 
 # Stage 2: Backend Server
-FROM python:3.9-slim
+FROM python:3.11-slim
 
 WORKDIR /app
+ENV PYTHONPATH=/app
 
 # Install dependencies
 COPY requirements.txt .
