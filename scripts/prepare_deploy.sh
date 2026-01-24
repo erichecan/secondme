@@ -14,7 +14,7 @@ mkdir -p "$DEPLOY_ASSETS_DIR/workflows"
 # Copy Skills
 if [ -d "$GLOBAL_SKILLS_DIR" ]; then
     echo "Copying global skills..."
-    cp -R "$GLOBAL_SKILLS_DIR/"* "$DEPLOY_ASSETS_DIR/skills/"
+    cp -RL "$GLOBAL_SKILLS_DIR/"* "$DEPLOY_ASSETS_DIR/skills/"
 fi
 
 # Copy Workflows (Aliases)
