@@ -1,5 +1,5 @@
 import React from 'react';
-import { LayoutGrid, CheckSquare, Lightbulb, Settings, Book, Activity, Clock, Target } from 'lucide-react';
+import { LayoutGrid, CheckSquare, Lightbulb, Settings, Book, Activity, Clock, Target, Terminal } from 'lucide-react';
 
 const Sidebar = ({ activeTab, setActiveTab }) => {
     const menuItems = [
@@ -9,6 +9,7 @@ const Sidebar = ({ activeTab, setActiveTab }) => {
         { id: 'ideas', icon: <Lightbulb size={20} />, label: 'Ideas' },
         { id: 'knowledge', icon: <Book size={20} />, label: 'Knowledge' },
         { id: 'flow', icon: <Activity size={20} />, label: 'Flow' },
+        { id: 'skills', icon: <Terminal size={20} />, label: 'Skills' },
         { id: 'settings', icon: <Settings size={20} />, label: 'Settings' },
     ];
 

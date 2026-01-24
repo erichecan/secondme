@@ -8,6 +8,7 @@ import TaskDetailModal from './components/TaskDetailModal';
 import FlowSession from './components/FlowSession';
 import KnowledgeView from './components/KnowledgeView';
 import SmallBetsView from './components/SmallBetsView';
+import SkillsViewer from './components/SkillsViewer';
 import { Loader2, Plus, LayoutGrid, List, Kanban, Target } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -209,6 +210,10 @@ const App = () => {
 
               {activeTab === 'knowledge' && (
                 <KnowledgeView />
+              )}
+
+              {activeTab === 'skills' && (
+                <SkillsViewer />
               )}
 
               {(activeTab === 'tasks' || activeTab === 'snoozed') && (

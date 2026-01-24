@@ -657,5 +657,51 @@ if os.path.exists(STATIC_DIR):
         # Default to index.html for SPA routing
         return FileResponse(os.path.join(STATIC_DIR, "index.html"))
 
+
+# --- Skills Management Endpoints ---
+from server.skills_service import SkillsService
+
+class AliasUpdate(BaseModel):
+    alias: str
+
+@app.get("/api/skills")
+async def list_skills():
+    """
+    Returns list of installed skills with current aliases.
+    """
+    try:
+        skills = SkillsService.get_all_skills()
+        return {"skills": skills}
+    except Exception as e:
+        logger.error(f"Failed to list skills: {e}")
+        return {"skills": []}
+
+@app.post("/api/skills/{skill_id}/alias")
+async def update_skill_alias(skill_id: str, body: AliasUpdate):
+    """
+    Updates the slash command alias for a skill.
+    """
+    try:
+        success = SkillsService.update_alias(skill_id, body.alias)
+        if success:
+             return {"status": "success", "skill_id": skill_id, "new_alias": body.alias}
+        else:
+             raise HTTPException(status_code=500, detail="Failed to update alias")
+    except Exception as e:
+        logger.error(f"Failed to update alias: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/api/skills/refresh")
+async def refresh_skills_defaults():
+    """
+    Regenerates missing aliases using defaults.
+    """
+    try:
+        count = SkillsService.regenerate_defaults()
+        return {"status": "success", "generated_count": count}
+    except Exception as e:
+         logger.error(f"Failed to refresh skills: {e}")
+         raise HTTPException(status_code=500, detail=str(e))
+
 if __name__ == "__main__":
     uvicorn.run("server.main:app", host="0.0.0.0", port=8000, reload=True)
