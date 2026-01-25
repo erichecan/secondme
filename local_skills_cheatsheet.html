@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Skills Cheatsheet</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f9fafb; color: #111827; padding: 2rem; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { font-size: 2rem; font-weight: 700; margin-bottom: 2rem; text-align: center; color: #4f46e5; }
+        .search-box { width: 100%; padding: 1rem; font-size: 1.1rem; border: 2px solid #e5e7eb; border-radius: 0.5rem; margin-bottom: 2rem; outline: none; transition: border-color 0.2s; }
+        .search-box:focus { border-color: #6366f1; }
+        .skill-card { background: white; padding: 1.5rem; border-radius: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 1rem; border: 1px solid #f3f4f6; }
+        .skill-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+        .skill-name { font-weight: 600; font-size: 1.1rem; }
+        .skill-command { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; background: #eff6ff; color: #4338ca; padding: 0.25rem 0.5rem; border-radius: 0.375rem; font-size: 0.9rem; }
+        .skill-desc { color: #4b5563; line-height: 1.5; font-size: 0.95rem; }
+        .footer { text-align: center; margin-top: 3rem; color: #9ca3af; font-size: 0.875rem; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Agent Skills Cheatsheet</h1>
+        <input type="text" id="searchInput" class="search-box" placeholder="Search skills, commands, or descriptions..." autofocus>
+        
+        <div id="skillsList">
+
+            <div class="skill-card" data-search="algorithmic-art algorithmic-art creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. create original algorithmic art rather than copying existing artists' work to avoid copyright violations.">
+                <div class="skill-header">
+                    <div class="skill-name">algorithmic-art</div>
+                    <div class="skill-command">/algorithmic-art</div>
+                </div>
+                <div class="skill-desc">Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.</div>
+            </div>
+
+            <div class="skill-card" data-search="anthropics-skills-repo anthropics-skills-repo official anthropic skills repository containing production-ready skills for document processing, design, web development, and more.">
+                <div class="skill-header">
+                    <div class="skill-name">anthropics-skills-repo</div>
+                    <div class="skill-command">/anthropics-skills-repo</div>
+                </div>
+                <div class="skill-desc">Official Anthropic skills repository containing production-ready skills for document processing, design, web development, and more.</div>
+            </div>
+
+            <div class="skill-card" data-search="baoyu-comic baoyu-comic knowledge comic creator supporting multiple art styles and tones. creates original educational comics with detailed panel layouts and sequential image generation. use when user asks to create "知识漫画", "教育漫画", "biography comic", "tutorial comic", or "logicomix-style comic".">
+                <div class="skill-header">
+                    <div class="skill-name">baoyu-comic</div>
+                    <div class="skill-command">/baoyu-comic</div>
+                </div>
+                <div class="skill-desc">Knowledge comic creator supporting multiple art styles and tones. Creates original educational comics with detailed panel layouts and sequential image generation. Use when user asks to create "知识漫画", "教育漫画", "biography comic", "tutorial comic", or "Logicomix-style comic".</div>
+            </div>
+
+            <div class="skill-card" data-search="baoyu-image-gen baoyu-image-gen generates images using official openai and google apis via ai sdk. supports text-to-image, reference images, aspect ratios, and quality presets. use when user asks to "generate image with api", "use official api for images", "create image with openai/google", or needs api-based generation instead of browser-based.">
+                <div class="skill-header">
+                    <div class="skill-name">baoyu-image-gen</div>
+                    <div class="skill-command">/baoyu-image-gen</div>
+                </div>
+                <div class="skill-desc">Generates images using official OpenAI and Google APIs via AI SDK. Supports text-to-image, reference images, aspect ratios, and quality presets. Use when user asks to "generate image with API", "use official API for images", "create image with OpenAI/Google", or needs API-based generation instead of browser-based.</div>
+            </div>
+
+            <div class="skill-card" data-search="baoyu-infographic baoyu-infographic generates professional infographics with 20 layout types and 17 visual styles. analyzes content, recommends layout×style combinations, and generates publication-ready infographics. use when user asks to create "infographic", "信息图", "visual summary", or "可视化".">
+                <div class="skill-header">
+                    <div class="skill-name">baoyu-infographic</div>
+                    <div class="skill-command">/baoyu-infographic</div>
+                </div>
+                <div class="skill-desc">Generates professional infographics with 20 layout types and 17 visual styles. Analyzes content, recommends layout×style combinations, and generates publication-ready infographics. Use when user asks to create "infographic", "信息图", "visual summary", or "可视化".</div>
+            </div>
+
+            <div class="skill-card" data-search="baoyu-post-to-wechat baoyu-post-to-wechat posts content to wechat official account (微信公众号) via chrome cdp automation. supports article posting (文章) with full markdown formatting and image-text posting (图文) with multiple images. use when user mentions "发布公众号", "post to wechat", "微信公众号", or "图文/文章".">
+                <div class="skill-header">
+                    <div class="skill-name">baoyu-post-to-wechat</div>
+                    <div class="skill-command">/baoyu-post-to-wechat</div>
+                </div>
+                <div class="skill-desc">Posts content to WeChat Official Account (微信公众号) via Chrome CDP automation. Supports article posting (文章) with full markdown formatting and image-text posting (图文) with multiple images. Use when user mentions "发布公众号", "post to wechat", "微信公众号", or "图文/文章".</div>
+            </div>
+
+            <div class="skill-card" data-search="baoyu-post-to-x baoyu-post-to-x posts content and articles to x (twitter). supports regular posts with images/videos and x articles (long-form markdown). uses real chrome with cdp to bypass anti-automation. use when user asks to "post to x", "tweet", "publish to twitter", or "share on x".">
+                <div class="skill-header">
+                    <div class="skill-name">baoyu-post-to-x</div>
+                    <div class="skill-command">/baoyu-post-to-x</div>
+                </div>
+                <div class="skill-desc">Posts content and articles to X (Twitter). Supports regular posts with images/videos and X Articles (long-form Markdown). Uses real Chrome with CDP to bypass anti-automation. Use when user asks to "post to X", "tweet", "publish to Twitter", or "share on X".</div>
+            </div>
+
+            <div class="skill-card" data-search="baoyu-xhs-images baoyu-xhs-images generates xiaohongshu (little red book) infographic series with 9 visual styles and 6 layouts. breaks content into 1-10 cartoon-style images optimized for xhs engagement. use when user mentions "小红书图片", "xhs images", "rednote infographics", "小红书种草", or wants social media infographics for chinese platforms.">
+                <div class="skill-header">
+                    <div class="skill-name">baoyu-xhs-images</div>
+                    <div class="skill-command">/baoyu-xhs-images</div>
+                </div>
+                <div class="skill-desc">Generates Xiaohongshu (Little Red Book) infographic series with 9 visual styles and 6 layouts. Breaks content into 1-10 cartoon-style images optimized for XHS engagement. Use when user mentions "小红书图片", "XHS images", "RedNote infographics", "小红书种草", or wants social media infographics for Chinese platforms.</div>
+            </div>
+
+            <div class="skill-card" data-search="brand-guidelines brand-guidelines applies anthropic's official brand colors and typography to any sort of artifact that may benefit from having anthropic's look-and-feel. use it when brand colors or style guidelines, visual formatting, or company design standards apply.">
+                <div class="skill-header">
+                    <div class="skill-name">brand-guidelines</div>
+                    <div class="skill-command">/brand-guidelines</div>
+                </div>
+                <div class="skill-desc">Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.</div>
+            </div>
+
+            <div class="skill-card" data-search="bug-prompt-optimizer bug-prompt-optimizer specialized skill for optimizing ai prompts based on bug reports. use this whenever the user provides error logs (404, 500, hydration, etc.) and asks to "optimize the prompt", "summarize a prompt", "生成提示词", "优化提示词", or "提示词总结" to improve bug fixing success rates. it transforms raw data into an evidence-driven "senior fullstack engineer" prompt.">
+                <div class="skill-header">
+                    <div class="skill-name">bug-prompt-optimizer</div>
+                    <div class="skill-command">/bug-prompt-optimizer</div>
+                </div>
+                <div class="skill-desc">Specialized skill for optimizing AI prompts based on bug reports. Use this whenever the user provides error logs (404, 500, hydration, etc.) and asks to "optimize the prompt", "summarize a prompt", "生成提示词", "优化提示词", or "提示词总结" to improve bug fixing success rates. It transforms raw data into an evidence-driven "Senior Fullstack Engineer" prompt.</div>
+            </div>
+
+            <div class="skill-card" data-search="canvas-design canvas-design create beautiful visual art in .png and .pdf documents using design philosophy. you should use this skill when the user asks to create a poster, piece of art, design, or other static piece. create original visual designs, never copying existing artists' work to avoid copyright violations.">
+                <div class="skill-header">
+                    <div class="skill-name">canvas-design</div>
+                    <div class="skill-command">/canvas-design</div>
+                </div>
+                <div class="skill-desc">Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.</div>
+            </div>
+
+            <div class="skill-card" data-search="ceo-advisor ceo-advisor executive leadership guidance for strategic decision-making, organizational development, and stakeholder management. includes strategy analyzer, financial scenario modeling, board governance frameworks, and investor relations playbooks. use when planning strategy, preparing board presentations, managing investors, developing organizational culture, making executive decisions, or when user mentions ceo, strategic planning, board meetings, investor updates, organizational leadership, or executive strategy.">
+                <div class="skill-header">
+                    <div class="skill-name">ceo-advisor</div>
+                    <div class="skill-command">/ceo-advisor</div>
+                </div>
+                <div class="skill-desc">Executive leadership guidance for strategic decision-making, organizational development, and stakeholder management. Includes strategy analyzer, financial scenario modeling, board governance frameworks, and investor relations playbooks. Use when planning strategy, preparing board presentations, managing investors, developing organizational culture, making executive decisions, or when user mentions CEO, strategic planning, board meetings, investor updates, organizational leadership, or executive strategy.</div>
+            </div>
+
+            <div class="skill-card" data-search="command-creator command-creator create and manage slash commands. use this skill when users want to create new commands ("/command-name"), or when they want to "update all commands" or "refresh slash commands" (which triggers the bulk sync script).">
+                <div class="skill-header">
+                    <div class="skill-name">command-creator</div>
+                    <div class="skill-command">/command-creator</div>
+                </div>
+                <div class="skill-desc">Create and manage slash commands. Use this skill when users want to create new commands ("/command-name"), or when they want to "update all commands" or "refresh slash commands" (which triggers the bulk sync script).</div>
+            </div>
+
+            <div class="skill-card" data-search="content-engine-agent content-engine-agent an automated engine for analyzing viral content and generating new drafts. connects chrome extension (ingestion), ai (analysis), and lark (management).">
+                <div class="skill-header">
+                    <div class="skill-name">content-engine-agent</div>
+                    <div class="skill-command">/content-engine-agent</div>
+                </div>
+                <div class="skill-desc">An automated engine for analyzing viral content and generating new drafts. Connects Chrome Extension (Ingestion), AI (Analysis), and Lark (Management).</div>
+            </div>
+
+            <div class="skill-card" data-search="content-qa content-qa vettlab content qa (质量总监) - 负责文章质量审核与发布拦截。">
+                <div class="skill-header">
+                    <div class="skill-name">content-qa</div>
+                    <div class="skill-command">/content-qa</div>
+                </div>
+                <div class="skill-desc">VettLab Content QA (质量总监) - 负责文章质量审核与发布拦截。</div>
+            </div>
+
+            <div class="skill-card" data-search="doc-coauthoring doc-coauthoring guide users through a structured workflow for co-authoring documentation. use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. this workflow helps users efficiently transfer context, refine content through iteration, and verify the doc works for readers. trigger when user mentions writing docs, creating proposals, drafting specs, or similar documentation tasks.">
+                <div class="skill-header">
+                    <div class="skill-name">doc-coauthoring</div>
+                    <div class="skill-command">/doc-coauthoring</div>
+                </div>
+                <div class="skill-desc">Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine content through iteration, and verify the doc works for readers. Trigger when user mentions writing docs, creating proposals, drafting specs, or similar documentation tasks.</div>
+            </div>
+
+            <div class="skill-card" data-search="docx docx comprehensive document creation, editing, and analysis with support for tracked changes, comments, formatting preservation, and text extraction. when claude needs to work with professional documents (.docx files) for: (1) creating new documents, (2) modifying or editing content, (3) working with tracked changes, (4) adding comments, or any other document tasks">
+                <div class="skill-header">
+                    <div class="skill-name">docx</div>
+                    <div class="skill-command">/docx</div>
+                </div>
+                <div class="skill-desc">Comprehensive document creation, editing, and analysis with support for tracked changes, comments, formatting preservation, and text extraction. When Claude needs to work with professional documents (.docx files) for: (1) Creating new documents, (2) Modifying or editing content, (3) Working with tracked changes, (4) Adding comments, or any other document tasks</div>
+            </div>
+
+            <div class="skill-card" data-search="editorial-writer editorial-writer vettlab editorialwriter (主笔) - 提供情绪价值的专家主笔。">
+                <div class="skill-header">
+                    <div class="skill-name">editorial-writer</div>
+                    <div class="skill-command">/editorial-writer</div>
+                </div>
+                <div class="skill-desc">VettLab EditorialWriter (主笔) - 提供情绪价值的专家主笔。</div>
+            </div>
+
+            <div class="skill-card" data-search="flow-debugging flow-debugging 4-phase systematic debugging for flow-fix. no fixes without root cause investigation first.">
+                <div class="skill-header">
+                    <div class="skill-name">flow-debugging</div>
+                    <div class="skill-command">/flow-debugging</div>
+                </div>
+                <div class="skill-desc">4-phase systematic debugging for flow-fix. NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST.</div>
+            </div>
+
+            <div class="skill-card" data-search="frontend-design frontend-design create distinctive, production-grade frontend interfaces with high design quality. use this skill when the user asks to build web components, pages, artifacts, posters, or applications (examples include websites, landing pages, dashboards, react components, html/css layouts, or when styling/beautifying any web ui). generates creative, polished code and ui design that avoids generic ai aesthetics.">
+                <div class="skill-header">
+                    <div class="skill-name">frontend-design</div>
+                    <div class="skill-command">/frontend-design</div>
+                </div>
+                <div class="skill-desc">Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, artifacts, posters, or applications (examples include websites, landing pages, dashboards, React components, HTML/CSS layouts, or when styling/beautifying any web UI). Generates creative, polished code and UI design that avoids generic AI aesthetics.</div>
+            </div>
+
+            <div class="skill-card" data-search="internal-comms internal-comms a set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. claude should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3p updates, company newsletters, faqs, incident reports, project updates, etc.).">
+                <div class="skill-header">
+                    <div class="skill-name">internal-comms</div>
+                    <div class="skill-command">/internal-comms</div>
+                </div>
+                <div class="skill-desc">A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3P updates, company newsletters, FAQs, incident reports, project updates, etc.).</div>
+            </div>
+
+            <div class="skill-card" data-search="knowledge-manager-agent knowledge-manager-agent autonomous knowledge management agent that detects gaps in the user's knowledge base, researches topics, and proposes updates to the l3 cognitive layer. this skill should be used when the user wants to systematically learn new topics, organize their knowledge, or when the system detects knowledge gaps during daily operations.">
+                <div class="skill-header">
+                    <div class="skill-name">knowledge-manager-agent</div>
+                    <div class="skill-command">/knowledge-manager-agent</div>
+                </div>
+                <div class="skill-desc">Autonomous knowledge management agent that detects gaps in the user's knowledge base, researches topics, and proposes updates to the L3 Cognitive Layer. This skill should be used when the user wants to systematically learn new topics, organize their knowledge, or when the system detects knowledge gaps during daily operations.</div>
+            </div>
+
+            <div class="skill-card" data-search="marketing-strategy-pmm marketing-strategy-pmm product marketing, positioning, gtm strategy, and competitive intelligence. includes icp definition, april dunford positioning methodology, launch playbooks, competitive battlecards, and international market entry guides. use when developing positioning, planning product launches, creating messaging, analyzing competitors, entering new markets, enabling sales, or when user mentions product marketing, positioning, gtm, go-to-market, competitive analysis, market entry, or sales enablement.">
+                <div class="skill-header">
+                    <div class="skill-name">marketing-strategy-pmm</div>
+                    <div class="skill-command">/marketing-strategy-pmm</div>
+                </div>
+                <div class="skill-desc">Product marketing, positioning, GTM strategy, and competitive intelligence. Includes ICP definition, April Dunford positioning methodology, launch playbooks, competitive battlecards, and international market entry guides. Use when developing positioning, planning product launches, creating messaging, analyzing competitors, entering new markets, enabling sales, or when user mentions product marketing, positioning, GTM, go-to-market, competitive analysis, market entry, or sales enablement.</div>
+            </div>
+
+            <div class="skill-card" data-search="mcp-builder mcp-builder guide for creating high-quality mcp (model context protocol) servers that enable llms to interact with external services through well-designed tools. use when building mcp servers to integrate external apis or services, whether in python (fastmcp) or node/typescript (mcp sdk).">
+                <div class="skill-header">
+                    <div class="skill-name">mcp-builder</div>
+                    <div class="skill-command">/mcp-builder</div>
+                </div>
+                <div class="skill-desc">Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).</div>
+            </div>
+
+            <div class="skill-card" data-search="orchestrator-agent orchestrator-agent central coordinator that schedules and invokes specialized agents based on time, events, and context. this skill should be used as the main entry point for the secondme proactive system. it runs on a schedule and decides which agents to invoke (personal-assistant, knowledge-manager, project-manager).">
+                <div class="skill-header">
+                    <div class="skill-name">orchestrator-agent</div>
+                    <div class="skill-command">/orchestrator-agent</div>
+                </div>
+                <div class="skill-desc">Central coordinator that schedules and invokes specialized agents based on time, events, and context. This skill should be used as the main entry point for the SecondMe proactive system. It runs on a schedule and decides which agents to invoke (personal-assistant, knowledge-manager, project-manager).</div>
+            </div>
+
+            <div class="skill-card" data-search="pdf pdf comprehensive pdf manipulation toolkit for extracting text and tables, creating new pdfs, merging/splitting documents, and handling forms. when claude needs to fill in a pdf form or programmatically process, generate, or analyze pdf documents at scale.">
+                <div class="skill-header">
+                    <div class="skill-name">pdf</div>
+                    <div class="skill-command">/pdf</div>
+                </div>
+                <div class="skill-desc">Comprehensive PDF manipulation toolkit for extracting text and tables, creating new PDFs, merging/splitting documents, and handling forms. When Claude needs to fill in a PDF form or programmatically process, generate, or analyze PDF documents at scale.</div>
+            </div>
+
+            <div class="skill-card" data-search="personal-assistant-agent personal-assistant-agent proactive personal assistant that manages daily schedule, email triage, and morning briefings. this skill should be used when the user needs help with calendar management, email prioritization, or wants to receive a daily summary. the agent loads the user's identity from l4 (core values) and context from l1 (current projects) to act as a true digital twin.">
+                <div class="skill-header">
+                    <div class="skill-name">personal-assistant-agent</div>
+                    <div class="skill-command">/personal-assistant-agent</div>
+                </div>
+                <div class="skill-desc">Proactive personal assistant that manages daily schedule, email triage, and morning briefings. This skill should be used when the user needs help with calendar management, email prioritization, or wants to receive a daily summary. The agent loads the user's identity from L4 (Core Values) and context from L1 (Current Projects) to act as a true digital twin.</div>
+            </div>
+
+            <div class="skill-card" data-search="planning-with-files planning-with-files implements manus-style file-based planning for complex tasks. creates task_plan.md, findings.md, and progress.md. use when starting complex multi-step tasks, research projects, or any task requiring >5 tool calls.">
+                <div class="skill-header">
+                    <div class="skill-name">planning-with-files</div>
+                    <div class="skill-command">/planning-with-files</div>
+                </div>
+                <div class="skill-desc">Implements Manus-style file-based planning for complex tasks. Creates task_plan.md, findings.md, and progress.md. Use when starting complex multi-step tasks, research projects, or any task requiring >5 tool calls.</div>
+            </div>
+
+            <div class="skill-card" data-search="playground-agent playground-agent a learning playground for building automations and skills, similar to setting up workflows in n8n.">
+                <div class="skill-header">
+                    <div class="skill-name">playground-agent</div>
+                    <div class="skill-command">/playground-agent</div>
+                </div>
+                <div class="skill-desc">A learning playground for building automations and skills, similar to setting up workflows in n8n.</div>
+            </div>
+
+            <div class="skill-card" data-search="pptx pptx presentation creation, editing, and analysis. when claude needs to work with presentations (.pptx files) for: (1) creating new presentations, (2) modifying or editing content, (3) working with layouts, (4) adding comments or speaker notes, or any other presentation tasks">
+                <div class="skill-header">
+                    <div class="skill-name">pptx</div>
+                    <div class="skill-command">/pptx</div>
+                </div>
+                <div class="skill-desc">Presentation creation, editing, and analysis. When Claude needs to work with presentations (.pptx files) for: (1) Creating new presentations, (2) Modifying or editing content, (3) Working with layouts, (4) Adding comments or speaker notes, or any other presentation tasks</div>
+            </div>
+
+            <div class="skill-card" data-search="project-manager-agent project-manager-agent task tracking and project coordination agent that prioritizes work using the 4-quadrant framework and l4 core values. this skill should be used when the user needs help managing tasks, prioritizing work, or coordinating across projects. the agent can also request time blocking from the personal-assistant-agent.">
+                <div class="skill-header">
+                    <div class="skill-name">project-manager-agent</div>
+                    <div class="skill-command">/project-manager-agent</div>
+                </div>
+                <div class="skill-desc">Task tracking and project coordination agent that prioritizes work using the 4-Quadrant framework and L4 core values. This skill should be used when the user needs help managing tasks, prioritizing work, or coordinating across projects. The agent can also request time blocking from the personal-assistant-agent.</div>
+            </div>
+
+            <div class="skill-card" data-search="publisher publisher vettlab publisher (webmaster) - 负责自动化部署与索引提交。">
+                <div class="skill-header">
+                    <div class="skill-name">publisher</div>
+                    <div class="skill-command">/publisher</div>
+                </div>
+                <div class="skill-desc">VettLab Publisher (Webmaster) - 负责自动化部署与索引提交。</div>
+            </div>
+
+            <div class="skill-card" data-search="release-skills release-skills universal release workflow. auto-detects version files and changelogs. supports node.js, python, rust, claude plugin, and generic projects. use when user says "release", "发布", "new version", "bump version", "push", "推送".">
+                <div class="skill-header">
+                    <div class="skill-name">release-skills</div>
+                    <div class="skill-command">/release-skills</div>
+                </div>
+                <div class="skill-desc">Universal release workflow. Auto-detects version files and changelogs. Supports Node.js, Python, Rust, Claude Plugin, and generic projects. Use when user says "release", "发布", "new version", "bump version", "push", "推送".</div>
+            </div>
+
+            <div class="skill-card" data-search="safe-deployer safe-deployer ensures safe deployment by (1) summarizing features from code changes, (2) committing to github, and (3) deploying to gcp. use this when the user says "deploy", "部署", or wants to ensure all local modifications are correctly tracked and pushed before going live.">
+                <div class="skill-header">
+                    <div class="skill-name">safe-deployer</div>
+                    <div class="skill-command">/safe-deployer</div>
+                </div>
+                <div class="skill-desc">Ensures safe deployment by (1) Summarizing features from code changes, (2) Committing to GitHub, and (3) Deploying to GCP. Use this when the user says "deploy", "部署", or wants to ensure all local modifications are correctly tracked and pushed before going live.</div>
+            </div>
+
+            <div class="skill-card" data-search="seo-strategist seo-strategist vettlab seo strategist (策略师) - 负责关键词聚类与大纲策划。">
+                <div class="skill-header">
+                    <div class="skill-name">seo-strategist</div>
+                    <div class="skill-command">/seo-strategist</div>
+                </div>
+                <div class="skill-desc">VettLab SEO Strategist (策略师) - 负责关键词聚类与大纲策划。</div>
+            </div>
+
+            <div class="skill-card" data-search="skill-creator skill-creator guide for creating effective skills. this skill should be used when users want to create a new skill (or update an existing skill) that extends claude's capabilities with specialized knowledge, workflows, or tool integrations.">
+                <div class="skill-header">
+                    <div class="skill-name">skill-creator</div>
+                    <div class="skill-command">/skill-creator</div>
+                </div>
+                <div class="skill-desc">Guide for creating effective skills. This skill should be used when users want to create a new skill (or update an existing skill) that extends Claude's capabilities with specialized knowledge, workflows, or tool integrations.</div>
+            </div>
+
+            <div class="skill-card" data-search="slack-gif-creator slack-gif-creator knowledge and utilities for creating animated gifs optimized for slack. provides constraints, validation tools, and animation concepts. use when users request animated gifs for slack like "make me a gif of x doing y for slack."">
+                <div class="skill-header">
+                    <div class="skill-name">slack-gif-creator</div>
+                    <div class="skill-command">/slack-gif-creator</div>
+                </div>
+                <div class="skill-desc">Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like "make me a GIF of X doing Y for Slack."</div>
+            </div>
+
+            <div class="skill-card" data-search="study-repo-generator study-repo-generator generates a dedicated study repository for mastering a specific skill or subject using ai-guided socratic tutoring.">
+                <div class="skill-header">
+                    <div class="skill-name">study-repo-generator</div>
+                    <div class="skill-command">/study-repo-generator</div>
+                </div>
+                <div class="skill-desc">Generates a dedicated study repository for mastering a specific skill or subject using AI-guided Socratic tutoring.</div>
+            </div>
+
+            <div class="skill-card" data-search="superpowers superpowers collection of advanced development workflows and best practices. includes brainstorming, planning, execution, code review, debugging, and verification workflows.">
+                <div class="skill-header">
+                    <div class="skill-name">superpowers</div>
+                    <div class="skill-command">/superpowers</div>
+                </div>
+                <div class="skill-desc">Collection of advanced development workflows and best practices. Includes brainstorming, planning, execution, code review, debugging, and verification workflows.</div>
+            </div>
+
+            <div class="skill-card" data-search="theme-factory theme-factory toolkit for styling artifacts with a theme. these artifacts can be slides, docs, reportings, html landing pages, etc. there are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.">
+                <div class="skill-header">
+                    <div class="skill-name">theme-factory</div>
+                    <div class="skill-command">/theme-factory</div>
+                </div>
+                <div class="skill-desc">Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.</div>
+            </div>
+
+            <div class="skill-card" data-search="todo-manager-agent todo-manager-agent ai-powered task evaluation and prioritization agent. this skill should be used when the user dumps a new task, wants to evaluate/prioritize tasks, or needs help deciding what to work on next. the agent uses the 4-quadrant framework and 5-d evaluation model to classify and prioritize tasks.">
+                <div class="skill-header">
+                    <div class="skill-name">todo-manager-agent</div>
+                    <div class="skill-command">/todo-manager-agent</div>
+                </div>
+                <div class="skill-desc">AI-powered task evaluation and prioritization agent. This skill should be used when the user dumps a new task, wants to evaluate/prioritize tasks, or needs help deciding what to work on next. The agent uses the 4-Quadrant framework and 5-D evaluation model to classify and prioritize tasks.</div>
+            </div>
+
+            <div class="skill-card" data-search="topic-orchestrator topic-orchestrator vettlab topic orchestrator (项目经理) - 自动化调度全流程 skills。">
+                <div class="skill-header">
+                    <div class="skill-name">topic-orchestrator</div>
+                    <div class="skill-command">/topic-orchestrator</div>
+                </div>
+                <div class="skill-desc">VettLab Topic Orchestrator (项目经理) - 自动化调度全流程 Skills。</div>
+            </div>
+
+            <div class="skill-card" data-search="trend-hunter trend-hunter vettlab trendhunter (研究员) - 亚马逊优先的逆向调研专家。">
+                <div class="skill-header">
+                    <div class="skill-name">trend-hunter</div>
+                    <div class="skill-command">/trend-hunter</div>
+                </div>
+                <div class="skill-desc">VettLab TrendHunter (研究员) - 亚马逊优先的逆向调研专家。</div>
+            </div>
+
+            <div class="skill-card" data-search="ui-ux-pro-max ui-ux-pro-max ui/ux design intelligence. 50 styles, 21 palettes, 50 font pairings, 20 charts, 9 stacks (react, next.js, vue, svelte, swiftui, react native, flutter, tailwind, shadcn/ui). actions: plan, build, create, design, implement, review, fix, improve, optimize, enhance, refactor, check ui/ux code. projects: website, landing page, dashboard, admin panel, e-commerce, saas, portfolio, blog, mobile app, .html, .tsx, .vue, .svelte. elements: button, modal, navbar, sidebar, card, table, form, chart. styles: glassmorphism, claymorphism, minimalism, brutalism, neumorphism, bento grid, dark mode, responsive, skeuomorphism, flat design. topics: color palette, accessibility, animation, layout, typography, font pairing, spacing, hover, shadow, gradient. integrations: shadcn/ui mcp for component search and examples.">
+                <div class="skill-header">
+                    <div class="skill-name">ui-ux-pro-max</div>
+                    <div class="skill-command">/ui-ux-pro-max</div>
+                </div>
+                <div class="skill-desc">UI/UX design intelligence. 50 styles, 21 palettes, 50 font pairings, 20 charts, 9 stacks (React, Next.js, Vue, Svelte, SwiftUI, React Native, Flutter, Tailwind, shadcn/ui). Actions: plan, build, create, design, implement, review, fix, improve, optimize, enhance, refactor, check UI/UX code. Projects: website, landing page, dashboard, admin panel, e-commerce, SaaS, portfolio, blog, mobile app, .html, .tsx, .vue, .svelte. Elements: button, modal, navbar, sidebar, card, table, form, chart. Styles: glassmorphism, claymorphism, minimalism, brutalism, neumorphism, bento grid, dark mode, responsive, skeuomorphism, flat design. Topics: color palette, accessibility, animation, layout, typography, font pairing, spacing, hover, shadow, gradient. Integrations: shadcn/ui MCP for component search and examples.</div>
+            </div>
+
+            <div class="skill-card" data-search="vettlab-core vettlab-core vettlab content generation core modules including researcher, seo strategist, writer, visual director, qa officer, and publisher for automated content production.">
+                <div class="skill-header">
+                    <div class="skill-name">vettlab-core</div>
+                    <div class="skill-command">/vettlab-core</div>
+                </div>
+                <div class="skill-desc">VettLab content generation core modules including researcher, SEO strategist, writer, visual director, QA officer, and publisher for automated content production.</div>
+            </div>
+
+            <div class="skill-card" data-search="visual-director visual-director vettlab visual director (视觉总监) - 亚马逊真图与写实场景生成。">
+                <div class="skill-header">
+                    <div class="skill-name">visual-director</div>
+                    <div class="skill-command">/visual-director</div>
+                </div>
+                <div class="skill-desc">VettLab Visual Director (视觉总监) - 亚马逊真图与写实场景生成。</div>
+            </div>
+
+            <div class="skill-card" data-search="web-artifacts-builder web-artifacts-builder suite of tools for creating elaborate, multi-component claude.ai html artifacts using modern frontend web technologies (react, tailwind css, shadcn/ui). use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file html/jsx artifacts.">
+                <div class="skill-header">
+                    <div class="skill-name">web-artifacts-builder</div>
+                    <div class="skill-command">/web-artifacts-builder</div>
+                </div>
+                <div class="skill-desc">Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.</div>
+            </div>
+
+            <div class="skill-card" data-search="webapp-testing webapp-testing toolkit for interacting with and testing local web applications using playwright. supports verifying frontend functionality, debugging ui behavior, capturing browser screenshots, and viewing browser logs.">
+                <div class="skill-header">
+                    <div class="skill-name">webapp-testing</div>
+                    <div class="skill-command">/webapp-testing</div>
+                </div>
+                <div class="skill-desc">Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.</div>
+            </div>
+
+            <div class="skill-card" data-search="xhs-copywriting xhs-copywriting generates viral xiaohongshu (little red book) copywriting. features 10 structural formulas, 7 viral title patterns, and a mandatory "human touch" anti-ai verification process.">
+                <div class="skill-header">
+                    <div class="skill-name">xhs-copywriting</div>
+                    <div class="skill-command">/xhs-copywriting</div>
+                </div>
+                <div class="skill-desc">Generates viral Xiaohongshu (Little Red Book) copywriting. Features 10 structural formulas, 7 viral title patterns, and a mandatory "Human Touch" anti-AI verification process.</div>
+            </div>
+
+            <div class="skill-card" data-search="xlsx xlsx comprehensive spreadsheet creation, editing, and analysis with support for formulas, formatting, data analysis, and visualization. when claude needs to work with spreadsheets (.xlsx, .xlsm, .csv, .tsv, etc) for: (1) creating new spreadsheets with formulas and formatting, (2) reading or analyzing data, (3) modify existing spreadsheets while preserving formulas, (4) data analysis and visualization in spreadsheets, or (5) recalculating formulas">
+                <div class="skill-header">
+                    <div class="skill-name">xlsx</div>
+                    <div class="skill-command">/xlsx</div>
+                </div>
+                <div class="skill-desc">Comprehensive spreadsheet creation, editing, and analysis with support for formulas, formatting, data analysis, and visualization. When Claude needs to work with spreadsheets (.xlsx, .xlsm, .csv, .tsv, etc) for: (1) Creating new spreadsheets with formulas and formatting, (2) Reading or analyzing data, (3) Modify existing spreadsheets while preserving formulas, (4) Data analysis and visualization in spreadsheets, or (5) Recalculating formulas</div>
+            </div>
+
+        </div>
+        <div class="footer">Generate locally by Agent</div>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const cards = document.querySelectorAll('.skill-card');
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            cards.forEach(card => {
+                const searchData = card.getAttribute('data-search');
+                if (searchData.includes(term)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

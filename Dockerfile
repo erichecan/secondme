@@ -1,9 +1,9 @@
 # Stage 1: Build Frontend
 FROM node:20-alpine as frontend_build
 WORKDIR /frontend
-COPY dashboard-v2/package.json dashboard-v2/package-lock.json ./
+COPY dashboard/package.json dashboard/package-lock.json ./
 RUN npm ci
-COPY dashboard-v2/ ./
+COPY dashboard/ ./
 # Build for production
 RUN npm run build
 
@@ -26,8 +26,8 @@ ENV DOCKER_ENV=true
 
 # Copy deployment assets (Global Skills/Workflows prepared by script)
 # Note: They are copied into /app/skills and /app/workflows
-COPY _deploy_assets/skills/ ./skills/
-COPY _deploy_assets/workflows/ ./workflows/
+COPY deployment/assets/skills/ ./skills/
+COPY deployment/assets/workflows/ ./workflows/
 
 # Copy local project skills/workflows if they exist (merging)
 COPY skills/ ./skills/
