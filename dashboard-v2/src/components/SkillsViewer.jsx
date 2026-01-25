@@ -78,15 +78,7 @@ const SkillsViewer = () => {
                             <Terminal className="w-5 h-5" />
                             Agent Skills
                         </h2>
-                        <button
-                            onClick={handleRegenerate}
-                            disabled={regenerating}
-                            className="text-xs flex items-center gap-1 text-gray-500 hover:text-indigo-600 transition-colors"
-                            title="Regenerate workflow aliases for new skills"
-                        >
-                            <RotateCw className={`w-3.5 h-3.5 ${regenerating ? 'animate-spin' : ''}`} />
-                            {regenerating ? 'Syncing...' : 'Sync'}
-                        </button>
+                        {/* Sync button removed as it relies on backend API which is currently bypassed */}
                     </div>
                     <p className="text-xs text-gray-500">
                         {skillsData.length} skills installed. Manage slash commands below.
