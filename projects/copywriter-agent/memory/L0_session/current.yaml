@@ -1,0 +1,34 @@
+# L0 当前会话状态 (Working Memory)
+# Agent 运行时读写，会话结束可沉淀到 L1_creations
+# 2026-03-06 创建
+
+status: idle  # idle | concept_expanding | theory_selecting | conflict_analyzing | script_generating | distributing
+last_updated: null
+
+# 当前创作任务
+task:
+  concept: null
+  sub_topic: null
+  theory_name: null
+  theory_summary: null
+  conventional_belief: null
+  reversal_logic: null
+  demo_tool: null
+  style_id: elite-cognitive
+
+# HITL 选择状态（用户已确认的选项）
+hitl:
+  sub_topics_options: []
+  selected_sub_topic: null
+  theories_options: []
+  selected_theory: null
+  reversal_confirmed: false
+  script_reviewed: false
+
+# 进度标记
+progress:
+  node0_done: false
+  node1_done: false
+  node2_done: false
+  node3_done: false
+  node4_done: false

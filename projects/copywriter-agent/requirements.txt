@@ -1,0 +1,11 @@
+# Copywriter Agent - Phase 1 MVP
+# 2026-03-06
+
+PyYAML>=6.0
+python-dotenv>=1.0.0
+openai>=1.0.0
+google-generativeai>=0.8.0
+
+# Phase 2+ (向量检索、多平台)
+# openai>=1.0
+# chromadb  # or pgvector

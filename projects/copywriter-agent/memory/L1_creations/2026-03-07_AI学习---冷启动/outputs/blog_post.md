@@ -1,0 +1,1 @@
+[LLM 未配置或调用失败，请设置 GEMINI_API_KEY 或 OPENAI_API_KEY]

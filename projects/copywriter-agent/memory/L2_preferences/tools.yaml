@@ -1,0 +1,9 @@
+# L2 用户偏好 - 常用演示工具
+# 2026-03-06 创建
+
+# 用户可补充常用工具，Agent 在强制提问时可作为建议
+suggested_tools:
+  - Claude Code / Cursor
+  - Notion / 飞书
+  - 自动化脚本
+  - 某款具体软件

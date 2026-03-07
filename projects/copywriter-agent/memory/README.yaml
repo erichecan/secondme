@@ -1,0 +1,19 @@
+# Copywriter Agent 记忆系统
+
+# 参考 SecondMe 记忆系统分层思想，独立实现，不依赖 SecondMe
+version: 1.0
+description: 爆款内容创作 Agent 的独立记忆与存储系统
+
+layers:
+  L0_session: 当前会话状态 (Working Memory)
+  L1_creations: 创作记录 (Episodic Memory)
+  L2_preferences: 用户偏好 (Procedural Memory)
+  L3_knowledge: 知识库 (Semantic Memory)
+  styles: 风格配置 (Node 0 输出)
+
+usage:
+  L0: Agent 运行时读写，会话结束可沉淀到 L1
+  L1: 每次创作完成归档，供历史检索
+  L2: 用户偏好，跨会话持久
+  L3: 理论知识、爆款模版，需定期 curate
+  styles: 风格 system_prompt + phrase_bank，可多套切换

@@ -1,0 +1,43 @@
+# 爆款内容创作工作流
+# 2026-03-06 创建
+# 5 节点流水线：风格校准 -> 理论锚定 -> 痛点反转 -> 脚本生成 -> 多平台分发
+
+name: viral_content_creation
+description: "从概念输入到多平台分发的爆款内容创作流水线"
+
+steps:
+  - node: 0
+    name: style_calibrator
+    description: "加载目标博主风格，编码为 system prompt + 句式库"
+    hitl: false
+
+  - node: 1
+    name: theory_anchor
+    description: "概念扩展 -> 用户选子方向 -> 理论检索 -> 用户选理论"
+    hitl:
+      - select_sub_topic
+      - select_theory
+
+  - node: 2
+    name: conflict_engine
+    description: "爆款库检索 -> 痛点归纳 -> 反转生成 -> 用户确认"
+    hitl:
+      - confirm_reversal
+
+  - node: 3
+    name: director
+    description: "强制提问演示工具 -> 融合生成母版脚本 -> 用户审阅"
+    hitl:
+      - provide_demo_tool
+      - review_script
+
+  - node: 3.5
+    name: title_generator
+    description: "三个毒辣公式生成爆款标题 -> 用户选择"
+    hitl:
+      - select_title
+
+  - node: 4
+    name: matrix_distributor
+    description: "并行生成视频分镜、小红书、博客"
+    hitl: false

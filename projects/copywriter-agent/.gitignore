@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local data (keep structure, ignore large imports)
+data/viral_content/*.md
+data/viral_content/*.json
+data/theory_sources/*.md
+!data/viral_content/.gitkeep
+!data/theory_sources/.gitkeep

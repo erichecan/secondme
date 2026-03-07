@@ -1,0 +1,10 @@
+# L2 用户偏好 - 风格
+# 2026-03-06 创建
+
+default_style_id: elite-cognitive
+
+# 可选风格
+available_styles:
+  - id: elite-cognitive
+    name: 高认知精英风
+    description: 反直觉陷阱、学术理论降维、平民化硬核表达
